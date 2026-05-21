@@ -14,6 +14,16 @@ dist-ssr
 api/logs/
 api/config/mail.local.php
 
+# PHPMailer clone on disk — only runtime src files are tracked
+api/vendor/
+!api/vendor/PHPMailer/
+api/vendor/PHPMailer/*
+!api/vendor/PHPMailer/src/
+api/vendor/PHPMailer/src/*
+!api/vendor/PHPMailer/src/Exception.php
+!api/vendor/PHPMailer/src/PHPMailer.php
+!api/vendor/PHPMailer/src/SMTP.php
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

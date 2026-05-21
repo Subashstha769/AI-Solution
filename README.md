@@ -30,14 +30,6 @@ Built files go to `dist/` — served by root `.htaccess`.
 - **Production (XAMPP):** http://localhost/ai-solution/
 - **Development:** `npm run dev` → http://localhost:5173/ai-solution/ (API proxied to Apache)
 
-## Default accounts
-
-| Role  | Email                     | Password   |
-|-------|---------------------------|------------|
-| Admin | subashstha769@gmail.com   | Admin@123  |
-| User  | testuser@example.com      | User@123   |
-
-Only `subashstha769@gmail.com` can access the admin panel.
 
 ## MFA / OTP (Gmail)
 

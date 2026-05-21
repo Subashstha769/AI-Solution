@@ -1,0 +1,18 @@
+<?php
+/**
+ * Copy this file to mail.local.php and paste your Gmail App Password.
+ * mail.local.php is gitignored — never commit real passwords.
+ *
+ * Create an App Password:
+ * 1. Google Account → Security → 2-Step Verification (must be ON)
+ * 2. App passwords → Mail → Other → name "AI Solution"
+ * 3. Copy the 16-character password (spaces optional)
+ */
+return [
+    'smtp' => [
+        'username' => 'subashstha769@gmail.com',
+        'password' => 'your-16-char-app-password-here',
+        'from_email' => 'subashstha769@gmail.com',
+        'from_name' => 'AI Solution',
+    ],
+];

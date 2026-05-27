@@ -93,17 +93,11 @@ const Navbar = () => {
                 to="/login"
                 className="text-sm font-medium text-slate-300 hover:text-white px-3 py-1.5 transition-colors"
               >
-                Sign In
-              </Link>
-              <Link
-                to="/register"
-                className="text-xs font-semibold rounded-lg bg-indigo-600 px-3.5 py-2 text-white hover:bg-indigo-500 shadow-md shadow-indigo-600/15 transition-all"
-              >
-                Register
+                Sign In / Sign Up
               </Link>
               <Link
                 to="/admin-login"
-                className="text-[11px] font-medium text-slate-500 hover:text-indigo-400 border border-slate-800 rounded px-2 py-1 hover:border-indigo-500/20 transition-all"
+                className="text-xs font-semibold rounded-lg bg-indigo-600 px-3.5 py-2 text-white hover:bg-indigo-500 shadow-md shadow-indigo-600/15 transition-all"
               >
                 Admin
               </Link>
@@ -188,21 +182,14 @@ const Navbar = () => {
                   onClick={() => setMobileMenuOpen(false)}
                   className="flex w-full items-center justify-center rounded-lg border border-slate-800 text-slate-300 py-2.5 hover:bg-slate-900 hover:text-white transition-colors text-sm font-semibold"
                 >
-                  Sign In
-                </Link>
-                <Link
-                  to="/register"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex w-full items-center justify-center rounded-lg bg-indigo-600 text-white py-2.5 hover:bg-indigo-500 transition-colors text-sm font-semibold shadow-md shadow-indigo-600/10"
-                >
-                  Register Account
+                  Sign In / Sign Up
                 </Link>
                 <Link
                   to="/admin-login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex w-full items-center justify-center text-xs text-slate-500 hover:text-indigo-400 py-1.5 transition-colors"
+                  className="flex w-full items-center justify-center rounded-lg bg-indigo-600 text-white py-2.5 hover:bg-indigo-500 transition-colors text-sm font-semibold shadow-md shadow-indigo-600/10"
                 >
-                  Administrator Portal Entry
+                  Admin Portal
                 </Link>
               </div>
             )}

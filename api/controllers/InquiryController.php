@@ -4,15 +4,18 @@
 require_once __DIR__ . '/../core/Controller.php';
 require_once __DIR__ . '/../models/Inquiry.php';
 
-class InquiryController extends Controller {
+class InquiryController extends Controller
+{
     private $inquiryModel;
 
-    public function __construct() {
+    public function __construct()
+    {
         $this->inquiryModel = new Inquiry();
     }
 
     // Handles Contact form submissions (Public)
-    public function submit() {
+    public function submit()
+    {
         $data = $this->getBody();
 
         $name = trim($data['name'] ?? '');
@@ -41,7 +44,7 @@ class InquiryController extends Controller {
 
         try {
             $inquiryId = $this->inquiryModel->create($name, $email, $phone, $companyName, $country, $jobTitle, $jobDetails);
-            
+
             $this->json([
                 'success' => true,
                 'message' => 'Your inquiry has been successfully submitted! Our team will contact you shortly.',
@@ -53,7 +56,8 @@ class InquiryController extends Controller {
     }
 
     // Lists inquiries for the logged-in user (by email)
-    public function myInquiries() {
+    public function myInquiries()
+    {
         $this->requireAuth();
 
         try {
@@ -68,7 +72,8 @@ class InquiryController extends Controller {
     }
 
     // Lists all inquiries (Admin Only)
-    public function list() {
+    public function list()
+    {
         $this->requireAdmin();
 
         try {
@@ -83,7 +88,8 @@ class InquiryController extends Controller {
     }
 
     // Updates status (Admin Only)
-    public function updateStatus($id) {
+    public function updateStatus($id)
+    {
         $this->requireAdmin();
         $data = $this->getBody();
         $status = $data['status'] ?? '';
@@ -104,7 +110,8 @@ class InquiryController extends Controller {
     }
 
     // Fetches stats for dashboard (Admin Only)
-    public function stats() {
+    public function stats()
+    {
         $this->requireAdmin();
 
         try {
@@ -115,6 +122,89 @@ class InquiryController extends Controller {
             ]);
         } catch (Exception $e) {
             $this->json(['success' => false, 'message' => 'Failed to fetch dashboard metrics.'], 500);
+        }
+    }
+
+    // Updates a user's own inquiry
+    public function update($id)
+    {
+        $this->requireAuth();
+        $data = $this->getBody();
+
+        $inquiry = $this->inquiryModel->getById($id);
+        if (!$inquiry) {
+            $this->json(['success' => false, 'message' => 'Inquiry not found.'], 404);
+        }
+
+        if ($inquiry['email'] !== $_SESSION['user_email']) {
+            $this->json(['success' => false, 'message' => 'Forbidden: You do not own this inquiry.'], 403);
+        }
+
+        $name = trim($data['name'] ?? '');
+        $phone = trim($data['phone'] ?? '');
+        $companyName = trim($data['company_name'] ?? '');
+        $country = trim($data['country'] ?? '');
+        $jobTitle = trim($data['job_title'] ?? '');
+        $jobDetails = trim($data['job_details'] ?? '');
+
+        if (empty($name) || empty($phone) || empty($companyName) || empty($country) || empty($jobTitle) || empty($jobDetails)) {
+            $this->json(['success' => false, 'message' => 'Please fill in all inquiry fields.'], 400);
+        }
+
+        try {
+            $this->inquiryModel->update($id, $name, $phone, $companyName, $country, $jobTitle, $jobDetails);
+            $this->json([
+                'success' => true,
+                'message' => 'Inquiry updated successfully!'
+            ]);
+        } catch (Exception $e) {
+            $this->json(['success' => false, 'message' => 'Failed to update inquiry.'], 500);
+        }
+    }
+
+    // Deletes a user's own inquiry
+    public function delete($id)
+    {
+        $this->requireAuth();
+
+        $inquiry = $this->inquiryModel->getById($id);
+        if (!$inquiry) {
+            $this->json(['success' => false, 'message' => 'Inquiry not found.'], 404);
+        }
+
+        if ($inquiry['email'] !== $_SESSION['user_email']) {
+            $this->json(['success' => false, 'message' => 'Forbidden: You do not own this inquiry.'], 403);
+        }
+
+        try {
+            $this->inquiryModel->delete($id);
+            $this->json([
+                'success' => true,
+                'message' => 'Inquiry deleted successfully!'
+            ]);
+        } catch (Exception $e) {
+            $this->json(['success' => false, 'message' => 'Failed to delete inquiry.'], 500);
+        }
+    }
+
+    // Deletes an inquiry (Admin Only)
+    public function deleteByAdmin($id)
+    {
+        $this->requireAdmin();
+
+        $inquiry = $this->inquiryModel->getById($id);
+        if (!$inquiry) {
+            $this->json(['success' => false, 'message' => 'Inquiry not found.'], 404);
+        }
+
+        try {
+            $this->inquiryModel->delete($id);
+            $this->json([
+                'success' => true,
+                'message' => 'Inquiry deleted successfully!'
+            ]);
+        } catch (Exception $e) {
+            $this->json(['success' => false, 'message' => 'Failed to delete inquiry.'], 500);
         }
     }
 }

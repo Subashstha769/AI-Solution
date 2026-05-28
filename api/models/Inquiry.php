@@ -70,4 +70,32 @@ class Inquiry extends Model {
             'total_gallery' => $galleryCount
         ];
     }
+
+    // Fetches a single inquiry by ID
+    public function getById($id) {
+        $stmt = $this->db->query("SELECT * FROM inquiries WHERE id = :id", ['id' => $id]);
+        return $stmt->fetch();
+    }
+
+    // Updates an inquiry
+    public function update($id, $name, $phone, $company_name, $country, $job_title, $job_details) {
+        $sql = "UPDATE inquiries 
+                SET name = :name, phone = :phone, company_name = :company_name, country = :country, job_title = :job_title, job_details = :job_details 
+                WHERE id = :id";
+        return $this->db->query($sql, [
+            'name'         => $name,
+            'phone'        => $phone,
+            'company_name' => $company_name,
+            'country'      => $country,
+            'job_title'    => $job_title,
+            'job_details'  => $job_details,
+            'id'           => $id
+        ]);
+    }
+
+    // Deletes an inquiry
+    public function delete($id) {
+        $sql = "DELETE FROM inquiries WHERE id = :id";
+        return $this->db->query($sql, ['id' => $id]);
+    }
 }

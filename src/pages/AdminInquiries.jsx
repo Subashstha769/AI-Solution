@@ -1,7 +1,7 @@
 // src/pages/AdminInquiries.jsx
 import React, { useState, useEffect } from 'react';
 import { apiFetch } from '../context/AuthContext';
-import { MessageSquare, ArrowLeft, Search, Eye, RefreshCw, X } from 'lucide-react';
+import { MessageSquare, ArrowLeft, Search, Eye, RefreshCw, X, Trash2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const AdminInquiries = () => {
@@ -29,6 +29,28 @@ const AdminInquiries = () => {
       console.error("Failed to load inquiries: ", e);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleDelete = async (id) => {
+    if (!window.confirm("Are you sure you want to permanently delete this inquiry? This action cannot be undone.")) {
+      return;
+    }
+    try {
+      const res = await apiFetch(`/admin/inquiries/${id}`, {
+        method: 'DELETE'
+      });
+      const data = await res.json();
+      if (data.success) {
+        setInquiries(inquiries.filter(i => i.id !== id));
+        setFilteredInquiries(filteredInquiries.filter(i => i.id !== id));
+        setSelectedInquiry(null);
+      } else {
+        alert(data.message || 'Failed to delete inquiry.');
+      }
+    } catch (e) {
+      console.error("Failed to delete inquiry: ", e);
+      alert('A network error occurred.');
     }
   };
 
@@ -160,6 +182,13 @@ const AdminInquiries = () => {
                       <Eye className="h-3.5 w-3.5" />
                       <span>Review</span>
                     </button>
+                    <button
+                      onClick={() => handleDelete(inq.id)}
+                      className="flex items-center space-x-1 text-[10px] font-bold text-red-400 hover:text-red-300 bg-red-500/10 border border-red-500/20 px-2.5 py-1 rounded transition-all cursor-pointer"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                      <span>Delete</span>
+                    </button>
                   </td>
                 </tr>
               ))}
@@ -246,7 +275,14 @@ const AdminInquiries = () => {
             </div>
 
             {/* Footer */}
-            <div className="mt-8 flex justify-end">
+            <div className="mt-8 flex justify-between items-center">
+              <button
+                onClick={() => handleDelete(selectedInquiry.id)}
+                className="flex items-center space-x-1.5 rounded-xl bg-red-500/10 border border-red-500/20 hover:border-red-500/30 px-5 py-2.5 font-semibold text-red-400 hover:text-red-300 transition-all text-xs font-outfit cursor-pointer"
+              >
+                <Trash2 className="h-4 w-4" />
+                <span>Delete Ticket</span>
+              </button>
               <button
                 onClick={() => setSelectedInquiry(null)}
                 className="rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 px-5 py-2.5 font-semibold text-slate-300 hover:text-white transition-all text-xs font-outfit cursor-pointer"

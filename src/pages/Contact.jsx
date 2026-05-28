@@ -1,7 +1,8 @@
 // src/pages/Contact.jsx
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { apiFetch } from '../context/AuthContext';
 import { getRecaptchaToken } from '../utils/recaptcha';
+import { COUNTRIES } from '../utils/countries';
 import { MapPin, Phone, Mail, Send, CheckCircle, ShieldCheck } from 'lucide-react';
 
 const Contact = () => {
@@ -18,11 +19,6 @@ const Contact = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
-
-  const countries = [
-    "United Kingdom", "United States", "Canada", "Germany", 
-    "France", "Australia", "India", "Singapore", "Japan", "Other"
-  ];
 
   const handleChange = (e) => {
     setFormData({
@@ -157,7 +153,7 @@ const Contact = () => {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-6 animate-in fade-in duration-300">
+            <form onSubmit={handleSubmit} autoComplete="off" className="space-y-6 animate-in fade-in duration-300">
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {/* Name */}
@@ -168,6 +164,7 @@ const Contact = () => {
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
+                    autoComplete="off"
                     placeholder="e.g. John Doe"
                     className="w-full px-4 py-2.5 text-xs rounded-xl border border-slate-800 bg-slate-950 text-white placeholder-slate-600 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/20 focus:outline-none"
                     required
@@ -182,6 +179,7 @@ const Contact = () => {
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
+                    autoComplete="off"
                     placeholder="e.g. john@company.com"
                     className="w-full px-4 py-2.5 text-xs rounded-xl border border-slate-800 bg-slate-950 text-white placeholder-slate-600 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/20 focus:outline-none"
                     required
@@ -198,6 +196,7 @@ const Contact = () => {
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
+                    autoComplete="off"
                     placeholder="e.g. +44 7700 900077"
                     className="w-full px-4 py-2.5 text-xs rounded-xl border border-slate-800 bg-slate-950 text-white placeholder-slate-600 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/20 focus:outline-none"
                     required
@@ -212,6 +211,7 @@ const Contact = () => {
                     name="company_name"
                     value={formData.company_name}
                     onChange={handleChange}
+                    autoComplete="off"
                     placeholder="e.g. Wearside Automations"
                     className="w-full px-4 py-2.5 text-xs rounded-xl border border-slate-800 bg-slate-950 text-white placeholder-slate-600 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/20 focus:outline-none"
                     required
@@ -223,18 +223,22 @@ const Contact = () => {
                 {/* Country */}
                 <div className="space-y-1.5">
                   <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 font-outfit">Country</label>
-                  <select
+                  <input
+                    type="text"
                     name="country"
                     value={formData.country}
                     onChange={handleChange}
-                    className="w-full px-4 py-2.5 text-xs rounded-xl border border-slate-800 bg-slate-950 text-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/20 focus:outline-none cursor-pointer"
+                    list="contact-country-options"
+                    autoComplete="off"
+                    placeholder="Start typing or select a country"
+                    className="w-full px-4 py-2.5 text-xs rounded-xl border border-slate-800 bg-slate-950 text-white placeholder-slate-600 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/20 focus:outline-none"
                     required
-                  >
-                    <option value="" disabled>Select Country</option>
-                    {countries.map(c => (
-                      <option key={c} value={c} className="bg-slate-950 text-white">{c}</option>
+                  />
+                  <datalist id="contact-country-options">
+                    {COUNTRIES.map(c => (
+                      <option key={c} value={c} />
                     ))}
-                  </select>
+                  </datalist>
                 </div>
 
                 {/* Job Title */}
@@ -245,6 +249,7 @@ const Contact = () => {
                     name="job_title"
                     value={formData.job_title}
                     onChange={handleChange}
+                    autoComplete="off"
                     placeholder="e.g. Technical Director"
                     className="w-full px-4 py-2.5 text-xs rounded-xl border border-slate-800 bg-slate-950 text-white placeholder-slate-600 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/20 focus:outline-none"
                     required
@@ -260,6 +265,7 @@ const Contact = () => {
                   rows={4}
                   value={formData.job_details}
                   onChange={handleChange}
+                  autoComplete="off"
                   placeholder="Outline your AI virtual assistant or software prototyping requirements here..."
                   className="w-full px-4 py-3 text-xs rounded-xl border border-slate-800 bg-slate-950 text-white placeholder-slate-600 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/20 focus:outline-none resize-y"
                   required

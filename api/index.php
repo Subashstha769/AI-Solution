@@ -39,8 +39,11 @@ $router->add('POST', '/admin/login', 'AuthController@adminLogin');
 // --- Inquiry Routes ---
 $router->add('POST', '/inquiries', 'InquiryController@submit');
 $router->add('GET', '/my/inquiries', 'InquiryController@myInquiries');
+$router->add('PUT', '/my/inquiries/:id', 'InquiryController@update');
+$router->add('DELETE', '/my/inquiries/:id', 'InquiryController@delete');
 $router->add('GET', '/admin/inquiries', 'InquiryController@list');
 $router->add('PUT', '/admin/inquiries/:id', 'InquiryController@updateStatus');
+$router->add('DELETE', '/admin/inquiries/:id', 'InquiryController@deleteByAdmin');
 $router->add('GET', '/admin/dashboard-stats', 'InquiryController@stats');
 
 // --- Event Routes ---

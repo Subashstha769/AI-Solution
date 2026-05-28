@@ -18,11 +18,13 @@ const OTPModal = () => {
   // Wait for user context to propagate before navigating to avoid ProtectedRoute bounce
   useEffect(() => {
     if (user && shouldNavigateAdmin) {
+      setShouldNavigateAdmin(false);
+      setMfaTemp(false);
       navigate('/admin', { replace: true });
-      setMfaTemp(false);
     } else if (user && shouldNavigateHome) {
-      navigate('/', { replace: true });
+      setShouldNavigateHome(false);
       setMfaTemp(false);
+      navigate('/', { replace: true });
     }
   }, [user, shouldNavigateAdmin, shouldNavigateHome, navigate, setMfaTemp]);
 

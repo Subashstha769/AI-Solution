@@ -49,7 +49,7 @@ const Home = () => {
   ];
 
   return (
-    <div className="space-y-20 pb-20">
+    <div className="pb-20">
       
       {/* 1. Hero Block */}
       <section className="relative overflow-hidden pt-20 pb-16 lg:pt-32 lg:pb-24">
@@ -98,37 +98,39 @@ const Home = () => {
       </section>
 
       {/* 2. Core Value Highlights */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="text-center space-y-3">
-          <h2 className="text-3xl font-bold tracking-tight text-white font-outfit sm:text-4xl">
-            Our Core Competencies
-          </h2>
-          <p className="mx-auto max-w-2xl text-slate-400 font-inter text-sm sm:text-base">
-            Integrating robust Artificial Intelligence tools that support operational efficiency, boost security, and foster software prototyping solutions.
-          </p>
-        </div>
+      <section className="border-y border-slate-200 bg-slate-50 py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="text-center space-y-3">
+            <h2 className="text-3xl font-bold tracking-tight text-slate-950 font-outfit sm:text-4xl">
+              Our Core Competencies
+            </h2>
+            <p className="mx-auto max-w-2xl text-slate-600 font-inter text-sm sm:text-base">
+              Integrating robust Artificial Intelligence tools that support operational efficiency, boost security, and foster software prototyping solutions.
+            </p>
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {features.map((feat) => {
-            const Icon = feat.icon;
-            return (
-              <div 
-                key={feat.title} 
-                className="group relative rounded-2xl border border-slate-900 bg-slate-950/40 p-8 shadow-xl hover:border-indigo-500/25 transition-all hover:translate-y-[-4px] duration-300 backdrop-blur-sm"
-              >
-                <div className={`inline-flex h-12 w-12 items-center justify-center rounded-xl border ${feat.color} mb-6 transition-transform group-hover:scale-110`}>
-                  <Icon className="h-6 w-6" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {features.map((feat) => {
+              const Icon = feat.icon;
+              return (
+                <div 
+                  key={feat.title} 
+                  className="group relative rounded-2xl border border-slate-200 bg-white p-8 shadow-sm shadow-slate-200/80 hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-100/60 transition-all hover:translate-y-[-4px] duration-300"
+                >
+                  <div className={`inline-flex h-12 w-12 items-center justify-center rounded-xl border ${feat.color} mb-6 transition-transform group-hover:scale-110`}>
+                    <Icon className="h-6 w-6" />
+                  </div>
+                  <h3 className="text-lg font-bold text-slate-950 mb-3 font-outfit">{feat.title}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed font-inter">{feat.desc}</p>
                 </div>
-                <h3 className="text-lg font-bold text-white mb-3 font-outfit">{feat.title}</h3>
-                <p className="text-sm text-slate-400 leading-relaxed font-inter">{feat.desc}</p>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </section>
 
       {/* 3. Dynamic Upcoming Events Widget */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
+      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 space-y-12">
         <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
           <div className="space-y-3">
             <h2 className="text-3xl font-bold tracking-tight text-white font-outfit sm:text-4xl">
@@ -153,7 +155,7 @@ const Home = () => {
           </div>
         ) : upcomingEvents.length === 0 ? (
           // Fictional Fallback Card
-          <div className="rounded-2xl border border-slate-900 bg-slate-950/20 p-12 text-center max-w-2xl mx-auto backdrop-blur-sm">
+          <div className="rounded-2xl border border-slate-800 bg-black p-12 text-center max-w-2xl mx-auto">
             <Calendar className="mx-auto h-12 w-12 text-slate-600 mb-4 animate-bounce" />
             <h3 className="text-lg font-semibold text-slate-300 font-outfit">No Upcoming Events Right Now</h3>
             <p className="text-xs text-slate-500 mt-2 leading-relaxed font-inter">

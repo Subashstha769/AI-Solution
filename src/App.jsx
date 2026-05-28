@@ -36,7 +36,7 @@ export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter basename="/ai-solution">
-        <div className="flex flex-col min-h-screen bg-slate-950 text-slate-100 selection:bg-indigo-500/30 selection:text-white">
+        <div className="flex flex-col min-h-screen bg-black text-slate-100 selection:bg-indigo-500/30 selection:text-white">
           
           {/* Header Sticky Navigation bar */}
           <Navbar />

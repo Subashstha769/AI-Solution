@@ -35,10 +35,10 @@ const Testimonials = () => {
   ];
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 space-y-12">
+    <div className="space-y-0">
       
       {/* 1. Header Pitch */}
-      <section className="text-center space-y-6">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 text-center space-y-6">
         <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl font-outfit">
           Customer{' '}
           <span className="bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">
@@ -51,47 +51,51 @@ const Testimonials = () => {
       </section>
 
       {/* 2. Grid */}
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {testimonials.map((test, index) => (
-          <div 
-            key={index} 
-            className="relative rounded-2xl border border-slate-900 bg-slate-950/40 p-8 shadow-xl hover:border-slate-800/80 transition-all duration-300 flex flex-col justify-between space-y-6 backdrop-blur-sm"
-          >
-            <Quote className="h-8 w-8 text-indigo-500/20 absolute top-6 right-6" />
-            
-            {/* Stars */}
-            <div className="flex space-x-1">
-              {[...Array(test.stars)].map((_, i) => (
-                <Star key={i} className="h-4 w-4 fill-indigo-400 text-indigo-400" />
-              ))}
-            </div>
-
-            {/* Content text */}
-            <p className="text-sm italic text-slate-300 leading-relaxed font-inter">
-              "{test.text}"
-            </p>
-
-            {/* Author */}
-            <div className="border-t border-slate-900 pt-4 flex items-center justify-between">
-              <div>
-                <h4 className="text-sm font-bold text-white font-outfit">{test.name}</h4>
-                <p className="text-xs text-slate-500 font-inter">{test.role}</p>
+      <section className="border-y border-slate-200 bg-slate-50 py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+          {testimonials.map((test, index) => (
+            <div 
+              key={index} 
+              className="relative rounded-2xl border border-slate-200 bg-white p-8 shadow-sm shadow-slate-200/80 hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-100/60 transition-all duration-300 flex flex-col justify-between space-y-6"
+            >
+              <Quote className="h-8 w-8 text-indigo-500/20 absolute top-6 right-6" />
+              
+              {/* Stars */}
+              <div className="flex space-x-1">
+                {[...Array(test.stars)].map((_, i) => (
+                  <Star key={i} className="h-4 w-4 fill-indigo-400 text-indigo-400" />
+                ))}
               </div>
-              <span className="text-xs text-indigo-400 font-semibold font-outfit">
-                {test.company}
-              </span>
+
+              {/* Content text */}
+              <p className="text-sm italic text-slate-700 leading-relaxed font-inter">
+                "{test.text}"
+              </p>
+
+              {/* Author */}
+              <div className="border-t border-slate-200 pt-4 flex items-center justify-between gap-4">
+                <div>
+                  <h4 className="text-sm font-bold text-slate-950 font-outfit">{test.name}</h4>
+                  <p className="text-xs text-slate-500 font-inter">{test.role}</p>
+                </div>
+                <span className="text-xs text-indigo-600 font-semibold font-outfit text-right">
+                  {test.company}
+                </span>
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </section>
 
       {/* 3. Feedback Invitation Card */}
-      <section className="mx-auto max-w-2xl rounded-2xl border border-indigo-500/10 bg-indigo-500/5 p-8 text-center space-y-4">
-        <MessageSquare className="mx-auto h-8 w-8 text-indigo-400 animate-pulse" />
-        <h3 className="text-lg font-bold text-white font-outfit">Are You a Current Fictional Partner?</h3>
-        <p className="text-xs text-slate-400 leading-relaxed font-inter">
-          We are always eager to receive user testimonies and compile recommendations! Write to our team on the Contact channel or register your profile to share feedback.
-        </p>
+      <section className="px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl rounded-2xl border border-indigo-500/10 bg-indigo-500/5 p-8 text-center space-y-4">
+          <MessageSquare className="mx-auto h-8 w-8 text-indigo-400 animate-pulse" />
+          <h3 className="text-lg font-bold text-white font-outfit">Are You a Current Fictional Partner?</h3>
+          <p className="text-xs text-slate-400 leading-relaxed font-inter">
+            We are always eager to receive user testimonies and compile recommendations! Write to our team on the Contact channel or register your profile to share feedback.
+          </p>
+        </div>
       </section>
     </div>
   );

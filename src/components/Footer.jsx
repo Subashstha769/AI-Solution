@@ -1,13 +1,12 @@
 // src/components/Footer.jsx
-import React from 'react';
 import { Link } from 'react-router-dom';
-import { Cpu, Mail, Phone, MapPin, ArrowUpRight } from 'lucide-react';
+import { Mail, Phone, MapPin, ArrowUpRight } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-900 bg-slate-950 text-slate-400">
+    <footer className="border-t border-slate-900 bg-black text-slate-400">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         
         {/* Footer Top Grid */}
@@ -16,8 +15,12 @@ const Footer = () => {
           {/* Fictional corporate summary */}
           <div className="space-y-4">
             <Link to="/" className="flex items-center space-x-2">
-              <Cpu className="h-6 w-6 text-indigo-500" />
-              <span className="text-lg font-bold text-white font-outfit">AI-Solution</span>
+              <img
+                src="./ai-solution%20logo.png"
+                alt="AI Solution"
+                className="h-7 w-7 rounded-full object-cover"
+              />
+              <span className="logo-shine text-lg font-bold font-outfit">AI Solution</span>
             </Link>
             <p className="text-sm leading-relaxed text-slate-400 font-inter">
               Fictional AI start-up based in Sunderland. Enhancing the digital employee experience, amplifying business intelligence, and executing premium rapid prototyping solutions.

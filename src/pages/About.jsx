@@ -25,10 +25,10 @@ const About = () => {
   ];
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 space-y-20">
+    <div className="space-y-0">
       
       {/* 1. Header Pitch */}
-      <section className="text-center space-y-6">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 text-center space-y-6">
         <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl font-outfit">
           About{' '}
           <span className="bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">
@@ -41,56 +41,60 @@ const About = () => {
       </section>
 
       {/* 2. Brand Identity Grid */}
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {cards.map((card, i) => {
-          const Icon = card.icon;
-          return (
-            <div 
-              key={i} 
-              className="rounded-2xl border border-slate-900 bg-slate-950/40 p-8 shadow-xl hover:border-slate-800 transition-all duration-300"
-            >
-              <div className={`h-10 w-10 flex items-center justify-center rounded-lg bg-slate-900 border border-slate-800 ${card.color} mb-6`}>
-                <Icon className="h-5 w-5" />
+      <section className="border-y border-slate-200 bg-slate-50 py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+          {cards.map((card, i) => {
+            const Icon = card.icon;
+            return (
+              <div 
+                key={i} 
+                className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm shadow-slate-200/80 hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-100/60 transition-all duration-300"
+              >
+                <div className={`h-10 w-10 flex items-center justify-center rounded-lg bg-slate-100 border border-slate-200 ${card.color} mb-6`}>
+                  <Icon className="h-5 w-5" />
+                </div>
+                <h3 className="text-lg font-bold text-slate-950 mb-3 font-outfit">{card.title}</h3>
+                <p className="text-sm text-slate-600 leading-relaxed font-inter">{card.desc}</p>
               </div>
-              <h3 className="text-lg font-bold text-white mb-3 font-outfit">{card.title}</h3>
-              <p className="text-sm text-slate-400 leading-relaxed font-inter">{card.desc}</p>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </section>
 
       {/* 3. Fictional Core values banner */}
-      <section className="relative rounded-3xl border border-slate-900 bg-slate-950/40 p-8 sm:p-12 overflow-hidden shadow-xl backdrop-blur-sm">
-        <div className="absolute top-0 right-0 h-48 w-48 -z-10 rounded-full bg-indigo-500/5 blur-[80px]"></div>
-        
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-          <div className="space-y-6">
-            <h2 className="text-2xl font-bold tracking-tight text-white font-outfit sm:text-3xl">
-              Fostering Excellence and Client Security
-            </h2>
-            <p className="text-sm text-slate-400 leading-relaxed font-inter">
-              We pledge to deliver safe, transparent, and responsive solutions. All user integrations—ranging from general contact inquiries to complex admin management panels—are guarded by rigorous encryption, Google reCAPTCHA v3 validations, and multi-factor authentications.
-            </p>
-            <div className="flex items-center space-x-2 text-indigo-400 font-semibold text-sm">
-              <ShieldCheck className="h-5 w-5 shrink-0" />
-              <span>Bcrypt Security, reCAPTCHA v3, and MFA Enforced</span>
+      <section className="px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl relative rounded-3xl border border-slate-900 bg-black p-8 sm:p-12 overflow-hidden shadow-xl">
+          <div className="absolute top-0 right-0 h-48 w-48 -z-10 rounded-full bg-indigo-500/5 blur-[80px]"></div>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            <div className="space-y-6">
+              <h2 className="text-2xl font-bold tracking-tight text-white font-outfit sm:text-3xl">
+                Fostering Excellence and Client Security
+              </h2>
+              <p className="text-sm text-slate-400 leading-relaxed font-inter">
+                We pledge to deliver safe, transparent, and responsive solutions. All user integrations—ranging from general contact inquiries to complex admin management panels—are guarded by rigorous encryption, Google reCAPTCHA v3 validations, and multi-factor authentications.
+              </p>
+              <div className="flex items-center space-x-2 text-indigo-400 font-semibold text-sm">
+                <ShieldCheck className="h-5 w-5 shrink-0" />
+                <span>Bcrypt Security, reCAPTCHA v3, and MFA Enforced</span>
+              </div>
             </div>
-          </div>
 
-          <div className="bg-slate-950 rounded-2xl border border-slate-800/80 p-8 space-y-4">
-            <div className="flex justify-between items-center border-b border-slate-900 pb-3">
-              <span className="text-xs text-slate-500 uppercase tracking-widest font-outfit">Sunderland Centre Coordinates</span>
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping"></span>
+            <div className="bg-slate-950 rounded-2xl border border-slate-800/80 p-8 space-y-4">
+              <div className="flex justify-between items-center border-b border-slate-900 pb-3">
+                <span className="text-xs text-slate-500 uppercase tracking-widest font-outfit">Sunderland Centre Coordinates</span>
+                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping"></span>
+              </div>
+              <p className="text-sm text-slate-300 font-mono">
+                Sunderland Software Centre<br />
+                Tavistock Place, Sunderland<br />
+                SR1 1PB, Tyne & Wear<br />
+                United Kingdom
+              </p>
+              <p className="text-xs text-slate-500 leading-relaxed font-inter">
+                Our educational setup features rapid test suites. Check the project schema for complete table definitions.
+              </p>
             </div>
-            <p className="text-sm text-slate-300 font-mono">
-              Sunderland Software Centre<br />
-              Tavistock Place, Sunderland<br />
-              SR1 1PB, Tyne & Wear<br />
-              United Kingdom
-            </p>
-            <p className="text-xs text-slate-500 leading-relaxed font-inter">
-              Our educational setup features rapid test suites. Check the project schema for complete table definitions.
-            </p>
           </div>
         </div>
       </section>

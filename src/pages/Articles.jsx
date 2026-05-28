@@ -31,10 +31,10 @@ const Articles = () => {
   ];
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 space-y-12">
+    <div className="space-y-0">
       
       {/* 1. Header Pitch */}
-      <section className="text-center space-y-6">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 text-center space-y-6">
         <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl font-outfit">
           Technology{' '}
           <span className="bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">
@@ -47,54 +47,56 @@ const Articles = () => {
       </section>
 
       {/* 2. Blog Grid */}
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {articles.map((art, index) => (
-          <div 
-            key={index} 
-            className="flex flex-col justify-between rounded-2xl border border-slate-900 bg-slate-950/40 overflow-hidden shadow-xl hover:border-indigo-500/20 transition-all duration-300 backdrop-blur-sm group"
-          >
-            {/* Image header */}
-            <div className="h-48 relative overflow-hidden">
-              <img 
-                src={art.image} 
-                alt={art.title} 
-                className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <span className="absolute top-4 left-4 text-[10px] font-bold uppercase tracking-wider text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-2.5 py-0.5 rounded-full backdrop-blur-sm">
-                {art.category}
-              </span>
-            </div>
+      <section className="border-y border-slate-200 bg-slate-50 py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+          {articles.map((art, index) => (
+            <div 
+              key={index} 
+              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm shadow-slate-200/80 hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-100/60 transition-all duration-300 group"
+            >
+              {/* Image header */}
+              <div className="h-48 relative overflow-hidden">
+                <img 
+                  src={art.image} 
+                  alt={art.title} 
+                  className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <span className="absolute top-4 left-4 text-[10px] font-bold uppercase tracking-wider text-indigo-700 bg-white/90 border border-indigo-200 px-2.5 py-0.5 rounded-full backdrop-blur-sm">
+                  {art.category}
+                </span>
+              </div>
 
-            {/* Content Body */}
-            <div className="p-6 flex-1 flex flex-col justify-between space-y-6">
-              <div className="space-y-3">
-                <div className="flex items-center space-x-3 text-slate-500 text-[10px] font-inter">
-                  <div className="flex items-center space-x-1">
-                    <Calendar className="h-3 w-3" />
-                    <span>{art.date}</span>
+              {/* Content Body */}
+              <div className="p-6 flex-1 flex flex-col justify-between space-y-6">
+                <div className="space-y-3">
+                  <div className="flex items-center space-x-3 text-slate-500 text-[10px] font-inter">
+                    <div className="flex items-center space-x-1">
+                      <Calendar className="h-3 w-3" />
+                      <span>{art.date}</span>
+                    </div>
+                    <div className="flex items-center space-x-1">
+                      <User className="h-3 w-3" />
+                      <span>{art.author}</span>
+                    </div>
                   </div>
-                  <div className="flex items-center space-x-1">
-                    <User className="h-3 w-3" />
-                    <span>{art.author}</span>
-                  </div>
+
+                  <h3 className="text-base font-bold text-slate-950 font-outfit line-clamp-2 leading-snug group-hover:text-indigo-600 transition-colors">
+                    {art.title}
+                  </h3>
+                  
+                  <p className="text-xs text-slate-600 leading-relaxed font-inter line-clamp-3">
+                    {art.desc}
+                  </p>
                 </div>
 
-                <h3 className="text-base font-bold text-white font-outfit line-clamp-2 leading-snug group-hover:text-indigo-400 transition-colors">
-                  {art.title}
-                </h3>
-                
-                <p className="text-xs text-slate-400 leading-relaxed font-inter line-clamp-3">
-                  {art.desc}
-                </p>
-              </div>
-
-              <div className="border-t border-slate-900 pt-4 flex items-center justify-between text-xs font-semibold text-indigo-400 group-hover:text-indigo-300 transition-colors cursor-pointer">
-                <span>Read Full Article</span>
-                <ArrowRight className="h-4 w-4 transform group-hover:translate-x-1 transition-transform" />
+                <div className="border-t border-slate-200 pt-4 flex items-center justify-between text-xs font-semibold text-indigo-600 group-hover:text-indigo-500 transition-colors cursor-pointer">
+                  <span>Read Full Article</span>
+                  <ArrowRight className="h-4 w-4 transform group-hover:translate-x-1 transition-transform" />
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </section>
     </div>
   );

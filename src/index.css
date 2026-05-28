@@ -1,3 +1,42 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+  .logo-shine {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    color: #f8fafc;
+    text-shadow: 0 0 18px rgba(129, 140, 248, 0.18);
+  }
+
+  .logo-shine::after {
+    content: '';
+    position: absolute;
+    inset: -30% -55%;
+    background: linear-gradient(
+      115deg,
+      transparent 38%,
+      rgba(255, 255, 255, 0.2) 45%,
+      rgba(255, 255, 255, 0.9) 50%,
+      rgba(199, 210, 254, 0.35) 55%,
+      transparent 63%
+    );
+    transform: translateX(-120%) skewX(-18deg);
+    animation: logoMirrorShine 4.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes logoMirrorShine {
+  0%,
+  48% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+
+  68%,
+  100% {
+    transform: translateX(120%) skewX(-18deg);
+  }
+}

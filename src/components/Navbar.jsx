@@ -1,13 +1,12 @@
 // src/components/Navbar.jsx
-import React, { useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Menu, X, Cpu, LogOut, LayoutDashboard, User as UserIcon } from 'lucide-react';
+import { Menu, X, LogOut, LayoutDashboard, User as UserIcon } from 'lucide-react';
 
 const Navbar = () => {
   const { user, logout } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const navigate = useNavigate();
 
   const links = [
     { name: 'Home', path: '/' },
@@ -33,14 +32,18 @@ const Navbar = () => {
   const isAuthorizedAdmin = user && user.role === 'admin' && user.email === 'subashstha769@gmail.com';
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-slate-900 bg-slate-950/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full border-b border-slate-900 bg-black/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
         
         {/* Logo */}
         <Link to="/" className="flex items-center space-x-2">
-          <Cpu className="h-7 w-7 text-indigo-500 animate-pulse" />
-          <span className="text-xl font-bold tracking-tight text-white font-outfit">
-            AI-Solution
+          <img
+            src="./ai-solution%20logo.png"
+            alt="AI Solution"
+            className="h-8 w-8 rounded-full object-cover"
+          />
+          <span className="logo-shine text-xl font-bold tracking-tight font-outfit">
+            AI Solution
           </span>
         </Link>
 
@@ -116,7 +119,7 @@ const Navbar = () => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-slate-900 bg-slate-950 px-4 py-4 space-y-3 shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="lg:hidden border-t border-slate-900 bg-black px-4 py-4 space-y-3 shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200">
           <nav className="flex flex-col space-y-2">
             {links.map((link) => (
               <NavLink

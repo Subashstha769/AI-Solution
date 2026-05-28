@@ -25,10 +25,10 @@ const Services = () => {
   ];
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 space-y-20">
+    <div className="space-y-0">
       
       {/* 1. Header Pitch */}
-      <section className="text-center space-y-6">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 text-center space-y-6">
         <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl font-outfit">
           Our{' '}
           <span className="bg-gradient-to-r from-indigo-400 via-violet-400 to-indigo-300 bg-clip-text text-transparent">
@@ -41,64 +41,66 @@ const Services = () => {
       </section>
 
       {/* 2. Services Breakdown */}
-      <section className="space-y-16">
-        {serviceList.map((service, index) => {
-          const Icon = service.icon;
-          const isEven = index % 2 === 0;
+      <section className="border-y border-slate-200 bg-slate-50 py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
+          {serviceList.map((service, index) => {
+            const Icon = service.icon;
+            const isEven = index % 2 === 0;
 
-          return (
-            <div 
-              key={service.title}
-              className={`flex flex-col lg:flex-row gap-12 items-center justify-between ${
-                isEven ? '' : 'lg:flex-row-reverse'
-              }`}
-            >
-              
-              {/* Service description block */}
-              <div className="w-full lg:w-1/2 space-y-6">
-                <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-indigo-400 mb-2">
-                  <Icon className="h-6 w-6" />
-                </div>
-                <h2 className="text-2xl font-bold text-white font-outfit sm:text-3xl">
-                  {service.title}
-                </h2>
-                <p className="text-sm text-slate-400 leading-relaxed font-inter">
-                  {service.description}
-                </p>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                  {service.details.map((detail, idx) => (
-                    <li key={idx} className="flex items-center space-x-2 text-xs text-slate-300 font-inter">
-                      <span className="h-1.5 w-1.5 rounded-full bg-indigo-500 shrink-0"></span>
-                      <span>{detail}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Service Visual Box */}
-              <div className="w-full lg:w-2/5 shrink-0 bg-gradient-to-br from-slate-900 to-indigo-950/40 rounded-3xl border border-indigo-500/10 p-8 shadow-2xl relative overflow-hidden flex flex-col justify-center min-h-[300px]">
-                <div className="absolute right-0 top-0 h-32 w-32 -z-10 rounded-full bg-violet-600/5 blur-[50px]"></div>
+            return (
+              <div 
+                key={service.title}
+                className={`flex flex-col lg:flex-row gap-12 items-center justify-between ${
+                  isEven ? '' : 'lg:flex-row-reverse'
+                }`}
+              >
                 
-                {/* Simulated AI Interface details */}
-                <div className="space-y-4 font-mono text-xs">
-                  <div className="flex items-center space-x-2 text-slate-500 border-b border-slate-900 pb-2">
-                    <span className="h-2 w-2 rounded-full bg-red-500"></span>
-                    <span className="h-2 w-2 rounded-full bg-yellow-500"></span>
-                    <span className="h-2 w-2 rounded-full bg-green-500"></span>
-                    <span className="text-[10px] ml-2">ai_solution_agent_log.bin</span>
+                {/* Service description block */}
+                <div className="w-full lg:w-1/2 space-y-6">
+                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-indigo-500 mb-2">
+                    <Icon className="h-6 w-6" />
                   </div>
-                  <p className="text-indigo-400 font-semibold">&gt; Initializing neural network interface...</p>
-                  <p className="text-slate-400">Loading module: {service.title.replace(/\s+/g, '_').toLowerCase()}</p>
-                  <p className="text-emerald-400">&gt; Status: 200 OK (Optimized & Responsive)</p>
-                  <div className="bg-slate-950/80 rounded-xl p-3 border border-slate-900 text-slate-500 flex items-center justify-between text-[10px]">
-                    <span>Memory: 12.4 GB</span>
-                    <span>Response Time: 0.12s</span>
+                  <h2 className="text-2xl font-bold text-slate-950 font-outfit sm:text-3xl">
+                    {service.title}
+                  </h2>
+                  <p className="text-sm text-slate-600 leading-relaxed font-inter">
+                    {service.description}
+                  </p>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    {service.details.map((detail, idx) => (
+                      <li key={idx} className="flex items-center space-x-2 text-xs text-slate-700 font-inter">
+                        <span className="h-1.5 w-1.5 rounded-full bg-indigo-500 shrink-0"></span>
+                        <span>{detail}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Service Visual Box */}
+                <div className="w-full lg:w-2/5 shrink-0 bg-gradient-to-br from-slate-950 to-indigo-950 rounded-3xl border border-indigo-500/10 p-8 shadow-2xl relative overflow-hidden flex flex-col justify-center min-h-[300px]">
+                  <div className="absolute right-0 top-0 h-32 w-32 -z-10 rounded-full bg-violet-600/5 blur-[50px]"></div>
+                  
+                  {/* Simulated AI Interface details */}
+                  <div className="space-y-4 font-mono text-xs">
+                    <div className="flex items-center space-x-2 text-slate-500 border-b border-slate-900 pb-2">
+                      <span className="h-2 w-2 rounded-full bg-red-500"></span>
+                      <span className="h-2 w-2 rounded-full bg-yellow-500"></span>
+                      <span className="h-2 w-2 rounded-full bg-green-500"></span>
+                      <span className="text-[10px] ml-2">ai_solution_agent_log.bin</span>
+                    </div>
+                    <p className="text-indigo-400 font-semibold">&gt; Initializing neural network interface...</p>
+                    <p className="text-slate-400">Loading module: {service.title.replace(/\s+/g, '_').toLowerCase()}</p>
+                    <p className="text-emerald-400">&gt; Status: 200 OK (Optimized & Responsive)</p>
+                    <div className="bg-black/80 rounded-xl p-3 border border-slate-900 text-slate-500 flex items-center justify-between text-[10px]">
+                      <span>Memory: 12.4 GB</span>
+                      <span>Response Time: 0.12s</span>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </section>
     </div>
   );

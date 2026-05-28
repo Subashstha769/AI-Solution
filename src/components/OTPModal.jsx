@@ -1,14 +1,30 @@
 // src/components/OTPModal.jsx
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 const OTPModal = () => {
-  const { mfaTemp, setMfaTemp, verifyOtp, resendOtp, mfaEmailSent } = useAuth();
+  const { user, mfaTemp, setMfaTemp, verifyOtp, resendOtp, mfaEmailSent } = useAuth();
+  const navigate = useNavigate();
   const [code, setCode] = useState('');
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(false);
   const [timer, setTimer] = useState(60); // Resend cooldown timer
+  
+  const [shouldNavigateAdmin, setShouldNavigateAdmin] = useState(false);
+  const [shouldNavigateHome, setShouldNavigateHome] = useState(false);
+
+  // Wait for user context to propagate before navigating to avoid ProtectedRoute bounce
+  useEffect(() => {
+    if (user && shouldNavigateAdmin) {
+      navigate('/admin', { replace: true });
+      setMfaTemp(false);
+    } else if (user && shouldNavigateHome) {
+      navigate('/', { replace: true });
+      setMfaTemp(false);
+    }
+  }, [user, shouldNavigateAdmin, shouldNavigateHome, navigate, setMfaTemp]);
 
   useEffect(() => {
     let interval = null;
@@ -35,7 +51,14 @@ const OTPModal = () => {
     setLoading(true);
     try {
       const data = await verifyOtp(code);
-      if (!data.success) {
+      if (data.success) {
+        // Defer navigation until user state propagates downward
+        if (data.user?.role === 'admin') {
+          setShouldNavigateAdmin(true);
+        } else {
+          setShouldNavigateHome(true);
+        }
+      } else {
         setError(data.message || 'Verification failed. Incorrect OTP.');
       }
     } catch (err) {

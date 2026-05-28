@@ -19,12 +19,33 @@ const Register = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
   // Password requirements
   const hasMinLen = formData.password.length >= 8;
   const hasNumber = /[0-9]/.test(formData.password);
   const hasUpper = /[A-Z]/.test(formData.password);
+  const hasSpecial = /[^A-Za-z0-9]/.test(formData.password);
   const isMatch = formData.password && formData.password === formData.confirm_password;
+
+  // Password strength calculation
+  const strengthScore = [hasMinLen, hasNumber, hasUpper, hasSpecial].filter(Boolean).length;
+  let strengthLabel = 'Weak';
+  let strengthColor = 'text-red-400';
+  if (strengthScore === 4) {
+    strengthLabel = 'Strong';
+    strengthColor = 'text-emerald-400';
+  } else if (strengthScore >= 2) {
+    strengthLabel = 'Medium';
+    strengthColor = 'text-amber-400';
+  }
+
+  // Generate suggestions
+  const suggestions = [];
+  if (!hasMinLen) suggestions.push('8+ characters');
+  if (!hasUpper) suggestions.push('an uppercase letter');
+  if (!hasNumber) suggestions.push('a number');
+  if (!hasSpecial) suggestions.push('a special character');
 
   const handleChange = (e) => {
     setFormData({
@@ -38,8 +59,8 @@ const Register = () => {
     setError('');
     setSuccess('');
 
-    if (!hasMinLen || !hasNumber || !hasUpper) {
-      setError('Your password does not satisfy complexity parameters.');
+    if (!hasMinLen || !hasNumber || !hasUpper || !hasSpecial) {
+      setError('Your password does not satisfy all complexity parameters.');
       return;
     }
 
@@ -53,8 +74,8 @@ const Register = () => {
       const data = await register(
         formData.name,
         formData.email,
-        formData.phone,
-        formData.password
+        formData.password,
+        formData.phone
       );
 
       if (data.success) {
@@ -154,7 +175,7 @@ const Register = () => {
             <div className="space-y-1">
               <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 font-outfit">Password</label>
               <input
-                type="password"
+                type={showPassword ? "text" : "password"}
                 name="password"
                 value={formData.password}
                 onChange={handleChange}
@@ -167,19 +188,41 @@ const Register = () => {
             {/* Password Real-time Complexity Dashboard */}
             {formData.password && (
               <div className="rounded-xl border border-slate-900 bg-slate-950/60 p-3 space-y-2 text-[10px] font-inter">
-                <span className="text-[9px] font-semibold text-slate-500 uppercase tracking-widest block">Password Parameters:</span>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  <div className={`flex items-center space-x-1 ${hasMinLen ? 'text-emerald-400' : 'text-red-400'}`}>
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-[9px] font-semibold text-slate-500 uppercase tracking-widest block">Password Strength:</span>
+                  <span className={`text-[10px] font-bold ${strengthColor}`}>{strengthLabel}</span>
+                </div>
+                
+                {/* Visual Progress Bar */}
+                <div className="grid grid-cols-4 gap-1 h-1.5 w-full rounded-full overflow-hidden mb-2">
+                  <div className={`h-full transition-all duration-300 rounded-full ${strengthScore >= 1 ? (strengthScore === 4 ? 'bg-emerald-500' : (strengthScore >= 2 ? 'bg-amber-500' : 'bg-red-500')) : 'bg-slate-800'}`}></div>
+                  <div className={`h-full transition-all duration-300 rounded-full ${strengthScore >= 2 ? (strengthScore === 4 ? 'bg-emerald-500' : 'bg-amber-500') : 'bg-slate-800'}`}></div>
+                  <div className={`h-full transition-all duration-300 rounded-full ${strengthScore >= 3 ? (strengthScore === 4 ? 'bg-emerald-500' : 'bg-amber-500') : 'bg-slate-800'}`}></div>
+                  <div className={`h-full transition-all duration-300 rounded-full ${strengthScore === 4 ? 'bg-emerald-500' : 'bg-slate-800'}`}></div>
+                </div>
+                
+                {suggestions.length > 0 && (
+                  <div className="text-[10px] text-slate-400 mt-1 mb-2 leading-relaxed">
+                    <span className="text-amber-400 font-semibold">Suggestion:</span> Add {suggestions.join(', ')}.
+                  </div>
+                )}
+                
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-slate-800/50 mt-2">
+                  <div className={`flex items-center space-x-1 ${hasMinLen ? 'text-emerald-400' : 'text-slate-500'}`}>
                     {hasMinLen ? <Check className="h-3 w-3 shrink-0" /> : <X className="h-3 w-3 shrink-0" />}
                     <span>Min 8 characters</span>
                   </div>
-                  <div className={`flex items-center space-x-1 ${hasUpper ? 'text-emerald-400' : 'text-red-400'}`}>
+                  <div className={`flex items-center space-x-1 ${hasUpper ? 'text-emerald-400' : 'text-slate-500'}`}>
                     {hasUpper ? <Check className="h-3 w-3 shrink-0" /> : <X className="h-3 w-3 shrink-0" />}
                     <span>1 Upper case</span>
                   </div>
-                  <div className={`flex items-center space-x-1 ${hasNumber ? 'text-emerald-400' : 'text-red-400'}`}>
+                  <div className={`flex items-center space-x-1 ${hasNumber ? 'text-emerald-400' : 'text-slate-500'}`}>
                     {hasNumber ? <Check className="h-3 w-3 shrink-0" /> : <X className="h-3 w-3 shrink-0" />}
-                    <span>1 Number check</span>
+                    <span>1 Number</span>
+                  </div>
+                  <div className={`flex items-center space-x-1 ${hasSpecial ? 'text-emerald-400' : 'text-slate-500'}`}>
+                    {hasSpecial ? <Check className="h-3 w-3 shrink-0" /> : <X className="h-3 w-3 shrink-0" />}
+                    <span>1 Special char</span>
                   </div>
                 </div>
               </div>
@@ -189,21 +232,33 @@ const Register = () => {
             <div className="space-y-1">
               <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 font-outfit">Confirm Password</label>
               <input
-                type="password"
+                type={showPassword ? "text" : "password"}
                 name="confirm_password"
                 value={formData.confirm_password}
                 onChange={handleChange}
                 placeholder="••••••••"
-                className="w-full px-4 py-2.5 text-xs rounded-xl border border-slate-800 bg-slate-950 text-white placeholder-slate-600 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/20 focus:outline-none"
+                className={`w-full px-4 py-2.5 text-xs rounded-xl border bg-slate-950 text-white placeholder-slate-600 focus:ring-1 focus:outline-none transition-colors ${
+                  formData.confirm_password 
+                    ? (isMatch 
+                        ? 'border-emerald-500/50 focus:border-emerald-500 focus:ring-emerald-500/20' 
+                        : 'border-red-500/50 focus:border-red-500 focus:ring-red-500/20')
+                    : 'border-slate-800 focus:border-indigo-500 focus:ring-indigo-500/20'
+                }`}
                 required
               />
-            </div>
-
-            {formData.confirm_password && (
-              <div className={`text-[10px] font-semibold text-center ${isMatch ? 'text-emerald-400' : 'text-red-400'}`}>
-                {isMatch ? "✓ Passwords are matching" : "✗ Passwords do not match"}
+              <div className="flex items-center pt-2 pb-1">
+                <input
+                  id="show-password"
+                  type="checkbox"
+                  checked={showPassword}
+                  onChange={() => setShowPassword(!showPassword)}
+                  className="h-3 w-3 rounded border-slate-700 bg-slate-900 text-indigo-500 focus:ring-indigo-500/20 focus:ring-offset-slate-950"
+                />
+                <label htmlFor="show-password" className="ml-2 block text-xs text-slate-400 font-inter cursor-pointer">
+                  Show passwords
+                </label>
               </div>
-            )}
+            </div>
 
             {error && (
               <div className="rounded-xl bg-red-500/10 border border-red-500/20 p-3 text-center text-xs font-semibold text-red-400">

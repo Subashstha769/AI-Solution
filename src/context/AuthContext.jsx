@@ -23,6 +23,7 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [mfaTemp, setMfaTemp] = useState(false);
   const [mfaEmailSent, setMfaEmailSent] = useState(true);
+  const [mfaRedirect, setMfaRedirect] = useState('/');
 
   useEffect(() => {
     preloadRecaptcha();
@@ -55,6 +56,7 @@ export const AuthProvider = ({ children }) => {
       });
       const data = await res.json();
       if (data.success && data.mfa_required) {
+        setMfaRedirect('/'); // Regular users go to home after OTP
         setMfaTemp(true);
         setMfaEmailSent(data.email_sent !== false);
       } else if (data.success) {
@@ -76,6 +78,7 @@ export const AuthProvider = ({ children }) => {
       });
       const data = await res.json();
       if (data.success && data.mfa_required) {
+        setMfaRedirect('/admin'); // Admin always redirects to dashboard after OTP
         setMfaTemp(true);
         setMfaEmailSent(data.email_sent !== false);
       } else if (data.success) {
@@ -97,7 +100,6 @@ export const AuthProvider = ({ children }) => {
     const data = await res.json();
     if (data.success) {
       setUser(data.user);
-      setMfaTemp(false);
     }
     return data;
   };

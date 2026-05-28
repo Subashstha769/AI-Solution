@@ -10,6 +10,7 @@ const Login = () => {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -76,13 +77,25 @@ const Login = () => {
           <div className="space-y-1">
             <label className="text-[10px] font-bold uppercase tracking-wider text-slate-400 font-outfit">Password</label>
             <input
-              type="password"
+              type={showPassword ? "text" : "password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
               className="w-full px-4 py-2.5 text-xs rounded-xl border border-slate-800 bg-slate-950 text-white placeholder-slate-600 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/20 focus:outline-none"
               required
             />
+            <div className="flex items-center pt-2">
+              <input
+                id="show-password"
+                type="checkbox"
+                checked={showPassword}
+                onChange={() => setShowPassword(!showPassword)}
+                className="h-3 w-3 rounded border-slate-700 bg-slate-900 text-indigo-500 focus:ring-indigo-500/20 focus:ring-offset-slate-950"
+              />
+              <label htmlFor="show-password" className="ml-2 block text-xs text-slate-400 font-inter cursor-pointer">
+                Show password
+              </label>
+            </div>
           </div>
 
           {error && (

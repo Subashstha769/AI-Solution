@@ -19,10 +19,9 @@ const ProtectedRoute = ({ children, adminOnly = false }) => {
     return <Navigate to={adminOnly ? "/admin-login" : "/login"} replace />;
   }
 
-  // Strict Admin Email Protection check
+  // Strict Admin Role Protection check
   if (adminOnly) {
-    const isAuthorizedAdmin = (user.role === 'admin' && user.email === 'subashstha769@gmail.com');
-    if (!isAuthorizedAdmin) {
+    if (user.role !== 'admin') {
       return <Navigate to="/admin-login" replace />;
     }
   }

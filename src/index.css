@@ -40,3 +40,71 @@
     transform: translateX(120%) skewX(-18deg);
   }
 }
+
+.admin-theme-dark {
+  background: #000;
+}
+
+.admin-theme-light {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.admin-theme-toggle {
+  background: rgba(2, 6, 23, 0.92);
+  border-color: rgba(71, 85, 105, 0.7);
+  color: #e2e8f0;
+}
+
+.admin-theme-light .admin-theme-toggle {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+.admin-theme-light [class*="bg-slate-950"],
+.admin-theme-light [class*="bg-slate-900"] {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+}
+
+.admin-theme-light [class*="border-slate-900"],
+.admin-theme-light [class*="border-slate-800"],
+.admin-theme-light [class*="border-slate-700"],
+.admin-theme-light [class*="divide-slate-900"] {
+  border-color: #e2e8f0 !important;
+}
+
+.admin-theme-light .text-white {
+  color: #020617 !important;
+}
+
+.admin-theme-light [class*="text-slate-300"],
+.admin-theme-light [class*="text-slate-400"] {
+  color: #334155 !important;
+}
+
+.admin-theme-light [class*="text-slate-500"],
+.admin-theme-light [class*="text-slate-600"] {
+  color: #64748b !important;
+}
+
+.admin-theme-light input,
+.admin-theme-light textarea,
+.admin-theme-light select {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+.admin-theme-light input::placeholder,
+.admin-theme-light textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+.admin-theme-light .bg-indigo-600.text-white,
+.admin-theme-light .bg-red-600.text-white,
+.admin-theme-light .bg-gradient-to-r.text-white,
+.admin-theme-light button[class*="from-indigo"].text-white,
+.admin-theme-light button[class*="from-red"].text-white,
+.admin-theme-light a[class*="bg-indigo"].text-white {
+  color: #ffffff !important;
+}

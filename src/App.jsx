@@ -8,6 +8,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import OTPModal from './components/OTPModal';
 import ProtectedRoute from './components/ProtectedRoute';
+import AdminThemeShell from './components/AdminThemeShell';
 
 // Public pages
 import Home from './pages/Home';
@@ -31,12 +32,14 @@ import AdminInquiries from './pages/AdminInquiries';
 import AdminEvents from './pages/AdminEvents';
 import AdminGallery from './pages/AdminGallery';
 import AdminUsers from './pages/AdminUsers';
+import { AdminThemeProvider } from './context/AdminThemeContext';
 
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter basename="/ai-solution">
-        <div className="flex flex-col min-h-screen bg-black text-slate-100 selection:bg-indigo-500/30 selection:text-white">
+      <AdminThemeProvider>
+        <BrowserRouter basename="/ai-solution">
+          <div className="flex flex-col min-h-screen bg-black text-slate-100 selection:bg-indigo-500/30 selection:text-white">
           
           {/* Header Sticky Navigation bar */}
           <Navbar />
@@ -72,7 +75,9 @@ export default function App() {
                 path="/admin" 
                 element={
                   <ProtectedRoute adminOnly={true}>
-                    <AdminDashboard />
+                    <AdminThemeShell>
+                      <AdminDashboard />
+                    </AdminThemeShell>
                   </ProtectedRoute>
                 } 
               />
@@ -80,7 +85,9 @@ export default function App() {
                 path="/admin/inquiries" 
                 element={
                   <ProtectedRoute adminOnly={true}>
-                    <AdminInquiries />
+                    <AdminThemeShell>
+                      <AdminInquiries />
+                    </AdminThemeShell>
                   </ProtectedRoute>
                 } 
               />
@@ -88,7 +95,9 @@ export default function App() {
                 path="/admin/events" 
                 element={
                   <ProtectedRoute adminOnly={true}>
-                    <AdminEvents />
+                    <AdminThemeShell>
+                      <AdminEvents />
+                    </AdminThemeShell>
                   </ProtectedRoute>
                 } 
               />
@@ -96,7 +105,9 @@ export default function App() {
                 path="/admin/gallery" 
                 element={
                   <ProtectedRoute adminOnly={true}>
-                    <AdminGallery />
+                    <AdminThemeShell>
+                      <AdminGallery />
+                    </AdminThemeShell>
                   </ProtectedRoute>
                 } 
               />
@@ -104,7 +115,9 @@ export default function App() {
                 path="/admin/users" 
                 element={
                   <ProtectedRoute adminOnly={true}>
-                    <AdminUsers />
+                    <AdminThemeShell>
+                      <AdminUsers />
+                    </AdminThemeShell>
                   </ProtectedRoute>
                 } 
               />
@@ -119,8 +132,9 @@ export default function App() {
 
           {/* Dynamic MFA Verification overlay */}
           <OTPModal />
-        </div>
-      </BrowserRouter>
+          </div>
+        </BrowserRouter>
+      </AdminThemeProvider>
     </AuthProvider>
   );
 }

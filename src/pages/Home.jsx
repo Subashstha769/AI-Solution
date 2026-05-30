@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { API_URL, apiFetch } from '../context/AuthContext';
+import AIHeroModel from '../components/AIHeroModel';
 import { Cpu, Bot, Rocket, Calendar, MapPin, Sparkles, ArrowRight } from 'lucide-react';
 
 const Home = () => {
@@ -52,48 +53,51 @@ const Home = () => {
     <div className="pb-20">
       
       {/* 1. Hero Block */}
-      <section className="relative overflow-hidden pt-20 pb-16 lg:pt-32 lg:pb-24">
+      <section className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden py-16 lg:py-24">
         {/* Glow backdrop bubbles */}
         <div className="absolute top-1/4 left-1/2 -z-10 h-72 w-72 -translate-x-1/2 rounded-full bg-indigo-500/10 blur-[120px]"></div>
         <div className="absolute top-1/3 left-1/3 -z-10 h-96 w-96 rounded-full bg-violet-600/10 blur-[160px]"></div>
 
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center space-y-8">
-          
-          {/* Badge */}
-          <div className="inline-flex items-center space-x-2 rounded-full border border-indigo-500/30 bg-indigo-500/5 px-4 py-1.5 text-xs font-semibold text-indigo-300 animate-fade-in">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>Sunderland's Premier AI Startup Company</span>
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_0.92fr] lg:px-8">
+          <div className="space-y-8 text-center lg:text-left">
+            {/* Badge */}
+            <div className="inline-flex items-center space-x-2 rounded-full border border-indigo-500/30 bg-indigo-500/5 px-4 py-1.5 text-xs font-semibold text-indigo-300 animate-fade-in">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>Sunderland's Premier AI Startup Company</span>
+            </div>
+
+            {/* Heading */}
+            <h1 className="mx-auto max-w-4xl text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:mx-0 lg:text-7xl font-outfit">
+              Revolutionizing Business with{' '}
+              <span className="bg-gradient-to-r from-indigo-400 via-violet-400 to-indigo-300 bg-clip-text text-transparent">
+                Artificial Intelligence
+              </span>
+            </h1>
+
+            {/* Description */}
+            <p className="mx-auto max-w-2xl text-base sm:text-lg text-slate-400 font-inter leading-relaxed lg:mx-0">
+              AI-Solution crafts intelligent virtual assistants, delivers modern digital employee experiences, and executes affordable prototyping, helping companies increase performance and scale digital horizons.
+            </p>
+
+            {/* Actions */}
+            <div className="flex flex-wrap justify-center gap-4 lg:justify-start">
+              <Link
+                to="/services"
+                className="rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 hover:from-indigo-500 hover:to-violet-500 transition-all font-outfit cursor-pointer flex items-center space-x-2"
+              >
+                <span>Explore AI Solutions</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/contact"
+                className="rounded-xl border border-slate-800 bg-slate-900/60 px-6 py-3.5 text-sm font-semibold text-slate-300 hover:text-white hover:border-slate-700 transition-all backdrop-blur-sm cursor-pointer"
+              >
+                Get Free Consultation
+              </Link>
+            </div>
           </div>
 
-          {/* Heading */}
-          <h1 className="mx-auto max-w-4xl text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl font-outfit">
-            Revolutionizing Business with{' '}
-            <span className="bg-gradient-to-r from-indigo-400 via-violet-400 to-indigo-300 bg-clip-text text-transparent">
-              Agentic Intelligence
-            </span>
-          </h1>
-
-          {/* Description */}
-          <p className="mx-auto max-w-2xl text-base sm:text-lg text-slate-400 font-inter leading-relaxed">
-            AI-Solution crafts intelligent virtual assistants, delivers modern digital employee experiences, and executes affordable prototyping, helping companies increase performance and scale digital horizons.
-          </p>
-
-          {/* Actions */}
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              to="/services"
-              className="rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 hover:from-indigo-500 hover:to-violet-500 transition-all font-outfit cursor-pointer flex items-center space-x-2"
-            >
-              <span>Explore AI Solutions</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              to="/contact"
-              className="rounded-xl border border-slate-800 bg-slate-900/60 px-6 py-3.5 text-sm font-semibold text-slate-300 hover:text-white hover:border-slate-700 transition-all backdrop-blur-sm cursor-pointer"
-            >
-              Get Free Consultation
-            </Link>
-          </div>
+          <AIHeroModel />
         </div>
       </section>
 

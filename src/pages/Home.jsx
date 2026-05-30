@@ -55,6 +55,7 @@ const Home = () => {
       {/* 1. Hero Block */}
       <section className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden py-16 lg:py-24">
         {/* Glow backdrop bubbles */}
+
         <div className="absolute top-1/4 left-1/2 -z-10 h-72 w-72 -translate-x-1/2 rounded-full bg-indigo-500/10 blur-[120px]"></div>
         <div className="absolute top-1/3 left-1/3 -z-10 h-96 w-96 rounded-full bg-violet-600/10 blur-[160px]"></div>
 

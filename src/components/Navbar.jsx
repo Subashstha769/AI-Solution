@@ -34,7 +34,6 @@ const Navbar = () => {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-slate-900 bg-black/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
-        
         {/* Logo */}
         <Link to="/" className="flex items-center space-x-2">
           <img

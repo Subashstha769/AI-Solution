@@ -49,12 +49,10 @@ const Login = () => {
 
         {/* Header */}
         <div className="text-center space-y-3 mb-8">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-600">
-            <LogIn className="h-6 w-6" />
-          </div>
+          <img src="/ai-solution/ai-solution%20logo.png" alt="AI-Solution Logo" className="mx-auto h-14 w-auto object-contain" />
           <h2 className="text-2xl font-bold tracking-tight text-slate-900 font-outfit">Sign In</h2>
           <p className="text-xs text-slate-500 font-inter">
-            Access your profile to coordinate inquiries and contact officers.
+            Empowering the digital employee experience through rapid AI prototyping.
           </p>
         </div>
 

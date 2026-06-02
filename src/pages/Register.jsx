@@ -92,12 +92,10 @@ const Register = () => {
 
         {/* Header */}
         <div className="text-center space-y-3 mb-8">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-600">
-            <UserPlus className="h-6 w-6" />
-          </div>
+          <img src="/ai-solution/ai-solution%20logo.png" alt="AI-Solution Logo" className="mx-auto h-14 w-auto object-contain" />
           <h2 className="text-2xl font-bold tracking-tight text-slate-900 font-outfit">Create Account</h2>
           <p className="text-xs text-slate-500 font-inter">
-            Optionally register to store inquiries and manage corporate relations.
+            Empowering the digital employee experience through rapid AI prototyping.
           </p>
         </div>
 

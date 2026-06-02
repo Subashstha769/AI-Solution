@@ -5,9 +5,6 @@ import { getRecaptchaToken } from '../utils/recaptcha';
 import { COUNTRIES } from '../utils/countries';
 import { MapPin, Phone, Mail, Send, CheckCircle, ShieldCheck } from 'lucide-react';
 
-const inputClass = "w-full px-4 py-2.5 text-xs rounded-xl border border-slate-200 bg-white text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition-all";
-const labelClass = "text-[10px] font-bold uppercase tracking-wider text-slate-500 font-outfit";
-
 const Contact = () => {
   const [formData, setFormData] = useState({
     name: '',
@@ -79,7 +76,7 @@ const Contact = () => {
       {/* 2. Content split pane */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
 
-        {/* Left: HQ info — keep dark */}
+        {/* Left: HQ info */}
         <div className="lg:col-span-5 rounded-3xl border border-slate-900 bg-slate-950/40 p-8 sm:p-10 flex flex-col justify-between space-y-10 backdrop-blur-sm shadow-xl">
           <div className="space-y-6">
             <h2 className="text-2xl font-bold text-white font-outfit">AI-Solution HQ</h2>
@@ -118,82 +115,84 @@ const Contact = () => {
           </div>
         </div>
 
-        {/* Right: White Form Card */}
-        <div className="lg:col-span-7 rounded-3xl border border-slate-200 bg-white p-8 sm:p-10 shadow-xl">
+        {/* Right: Premium Dark Form */}
+        <div className="lg:col-span-7 rounded-3xl border border-white/10 bg-gradient-to-b from-slate-900/80 to-black/80 p-8 sm:p-10 backdrop-blur-xl shadow-2xl shadow-indigo-500/10 relative overflow-hidden ring-1 ring-white/5">
           {success ? (
-            <div className="h-full flex flex-col items-center justify-center text-center space-y-4 py-12">
-              <div className="h-16 w-16 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center">
-                <CheckCircle className="h-8 w-8 text-emerald-500" />
-              </div>
-              <h3 className="text-2xl font-bold text-slate-900 font-outfit">Inquiry Received!</h3>
-              <p className="text-sm text-slate-500 max-w-md font-inter leading-relaxed">
+            <div className="h-full flex flex-col items-center justify-center text-center space-y-4 py-12 animate-in fade-in duration-300">
+              <CheckCircle className="h-16 w-16 text-emerald-400 animate-bounce" />
+              <h3 className="text-2xl font-bold text-white font-outfit">Inquiry Received!</h3>
+              <p className="text-sm text-slate-300 max-w-md font-inter leading-relaxed">
                 Thank you for contacting AI-Solution. Your data has been recorded in our MySQL database. An authorized support officer will coordinate feedback and reach out shortly.
               </p>
               <button
                 onClick={() => setSuccess(false)}
-                className="mt-4 rounded-xl bg-slate-100 border border-slate-200 px-6 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-200 transition-all cursor-pointer font-outfit"
+                className="mt-4 rounded-xl bg-white/5 border border-white/10 px-6 py-2.5 text-xs font-semibold text-slate-200 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all duration-300 cursor-pointer font-outfit"
               >
                 Submit Another Inquiry
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} autoComplete="off" className="space-y-6">
+            <form onSubmit={handleSubmit} autoComplete="off" className="space-y-6 animate-in fade-in duration-300">
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-1.5">
-                  <label className={labelClass}>Full Name</label>
-                  <input type="text" name="name" value={formData.name} onChange={handleChange} autoComplete="off" placeholder="e.g. John Doe" className={inputClass} required />
+                  <label className="text-[10px] font-bold uppercase tracking-wider text-slate-300 font-outfit">Full Name</label>
+                  <input type="text" name="name" value={formData.name} onChange={handleChange} autoComplete="off" placeholder="e.g. John Doe"
+                    className="w-full px-4 py-3 text-xs rounded-xl border border-white/10 bg-white/5 text-white placeholder-slate-500 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/20 focus:outline-none transition-all duration-300" required />
                 </div>
                 <div className="space-y-1.5">
-                  <label className={labelClass}>E-mail Address</label>
-                  <input type="email" name="email" value={formData.email} onChange={handleChange} autoComplete="off" placeholder="e.g. john@company.com" className={inputClass} required />
+                  <label className="text-[10px] font-bold uppercase tracking-wider text-slate-300 font-outfit">E-mail Address</label>
+                  <input type="email" name="email" value={formData.email} onChange={handleChange} autoComplete="off" placeholder="e.g. john@company.com"
+                    className="w-full px-4 py-3 text-xs rounded-xl border border-white/10 bg-white/5 text-white placeholder-slate-500 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/20 focus:outline-none transition-all duration-300" required />
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-1.5">
-                  <label className={labelClass}>Phone Number</label>
-                  <input type="tel" name="phone" value={formData.phone} onChange={handleChange} autoComplete="off" placeholder="e.g. +44 7700 900077" className={inputClass} required />
+                  <label className="text-[10px] font-bold uppercase tracking-wider text-slate-300 font-outfit">Phone Number</label>
+                  <input type="tel" name="phone" value={formData.phone} onChange={handleChange} autoComplete="off" placeholder="e.g. +44 7700 900077"
+                    className="w-full px-4 py-3 text-xs rounded-xl border border-white/10 bg-white/5 text-white placeholder-slate-500 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/20 focus:outline-none transition-all duration-300" required />
                 </div>
                 <div className="space-y-1.5">
-                  <label className={labelClass}>Company Name</label>
-                  <input type="text" name="company_name" value={formData.company_name} onChange={handleChange} autoComplete="off" placeholder="e.g. Wearside Automations" className={inputClass} required />
+                  <label className="text-[10px] font-bold uppercase tracking-wider text-slate-300 font-outfit">Company Name</label>
+                  <input type="text" name="company_name" value={formData.company_name} onChange={handleChange} autoComplete="off" placeholder="e.g. Wearside Automations"
+                    className="w-full px-4 py-3 text-xs rounded-xl border border-white/10 bg-white/5 text-white placeholder-slate-500 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/20 focus:outline-none transition-all duration-300" required />
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-1.5">
-                  <label className={labelClass}>Country</label>
-                  <input type="text" name="country" value={formData.country} onChange={handleChange} list="contact-country-options" autoComplete="off" placeholder="Start typing or select a country" className={inputClass} required />
+                  <label className="text-[10px] font-bold uppercase tracking-wider text-slate-300 font-outfit">Country</label>
+                  <input type="text" name="country" value={formData.country} onChange={handleChange} list="contact-country-options" autoComplete="off" placeholder="Start typing or select a country"
+                    className="w-full px-4 py-3 text-xs rounded-xl border border-white/10 bg-white/5 text-white placeholder-slate-500 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/20 focus:outline-none transition-all duration-300" required />
                   <datalist id="contact-country-options">
                     {COUNTRIES.map(c => <option key={c} value={c} />)}
                   </datalist>
                 </div>
                 <div className="space-y-1.5">
-                  <label className={labelClass}>Job Title</label>
-                  <input type="text" name="job_title" value={formData.job_title} onChange={handleChange} autoComplete="off" placeholder="e.g. Technical Director" className={inputClass} required />
+                  <label className="text-[10px] font-bold uppercase tracking-wider text-slate-300 font-outfit">Job Title</label>
+                  <input type="text" name="job_title" value={formData.job_title} onChange={handleChange} autoComplete="off" placeholder="e.g. Technical Director"
+                    className="w-full px-4 py-3 text-xs rounded-xl border border-white/10 bg-white/5 text-white placeholder-slate-500 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/20 focus:outline-none transition-all duration-300" required />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className={labelClass}>Job / Prototyping Details</label>
-                <textarea
-                  name="job_details" rows={4} value={formData.job_details} onChange={handleChange} autoComplete="off"
+                <label className="text-[10px] font-bold uppercase tracking-wider text-slate-300 font-outfit">Job / Prototyping Details</label>
+                <textarea name="job_details" rows={4} value={formData.job_details} onChange={handleChange} autoComplete="off"
                   placeholder="Outline your AI virtual assistant or software prototyping requirements here..."
-                  className="w-full px-4 py-3 text-xs rounded-xl border border-slate-200 bg-white text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition-all resize-y"
-                  required
-                />
+                  className="w-full px-4 py-3 text-xs rounded-xl border border-white/10 bg-white/5 text-white placeholder-slate-500 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/20 focus:outline-none resize-y transition-all duration-300"
+                  required />
               </div>
 
               {error && (
-                <div className="rounded-xl bg-red-50 border border-red-200 p-3 text-center text-xs font-semibold text-red-600">
+                <div className="rounded-xl bg-red-500/10 border border-red-500/20 p-4 text-center text-xs font-semibold text-red-400 backdrop-blur-sm">
                   {error}
                 </div>
               )}
 
               <button
                 type="submit" disabled={loading}
-                className="w-full flex items-center justify-center space-x-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-3 font-semibold text-white text-xs hover:from-indigo-500 hover:to-violet-500 shadow-md shadow-indigo-600/15 disabled:opacity-50 transition-all cursor-pointer font-outfit"
+                className="w-full flex items-center justify-center space-x-2 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-500 px-5 py-3.5 font-bold text-white text-xs hover:from-indigo-400 hover:to-violet-400 shadow-[0_0_20px_rgba(99,102,241,0.3)] hover:shadow-[0_0_25px_rgba(99,102,241,0.5)] disabled:opacity-50 transition-all duration-300 cursor-pointer font-outfit"
               >
                 {loading ? (
                   <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />

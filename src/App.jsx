@@ -10,6 +10,7 @@ import OTPModal from './components/OTPModal';
 import ProtectedRoute from './components/ProtectedRoute';
 import AdminThemeShell from './components/AdminThemeShell';
 import ScrollToTop from './components/ScrollToTop';
+import AIChatbot from './components/AIChatbot';
 
 // Public pages
 import Home from './pages/Home';
@@ -134,6 +135,9 @@ export default function App() {
 
           {/* Dynamic MFA Verification overlay */}
           <OTPModal />
+
+          {/* AI Virtual Assistant Chatbot */}
+          <AIChatbot />
           </div>
         </BrowserRouter>
       </AdminThemeProvider>

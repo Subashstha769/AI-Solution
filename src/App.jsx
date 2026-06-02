@@ -9,6 +9,7 @@ import Footer from './components/Footer';
 import OTPModal from './components/OTPModal';
 import ProtectedRoute from './components/ProtectedRoute';
 import AdminThemeShell from './components/AdminThemeShell';
+import ScrollToTop from './components/ScrollToTop';
 
 // Public pages
 import Home from './pages/Home';
@@ -39,6 +40,7 @@ export default function App() {
     <AuthProvider>
       <AdminThemeProvider>
         <BrowserRouter basename="/ai-solution">
+          <ScrollToTop />
           <div className="flex flex-col min-h-screen bg-black text-slate-100 selection:bg-indigo-500/30 selection:text-white">
           
           {/* Header Sticky Navigation bar */}

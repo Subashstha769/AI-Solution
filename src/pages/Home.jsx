@@ -16,8 +16,7 @@ const Home = () => {
   useGSAP(() => {
     // Hero Animations
     const tl = gsap.timeline();
-    tl.fromTo('.hero-badge', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' })
-      .fromTo('.hero-heading', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, '-=0.4')
+    tl.fromTo('.hero-heading', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' })
       .fromTo('.hero-desc', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out' }, '-=0.4')
       .fromTo('.hero-btn', { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, stagger: 0.1, ease: 'back.out(1.5)' }, '-=0.2');
 
@@ -97,12 +96,6 @@ const Home = () => {
 
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_0.92fr] lg:px-8">
           <div className="space-y-8 text-center lg:text-left">
-            {/* Badge */}
-            <div className="inline-flex items-center space-x-2 rounded-full border border-indigo-500/30 bg-indigo-500/5 px-4 py-1.5 text-xs font-semibold text-indigo-300 animate-fade-in hero-badge opacity-0">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>Sunderland's Premier AI Startup Company</span>
-            </div>
-
             {/* Heading */}
             <h1 className="mx-auto max-w-4xl text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:mx-0 lg:text-7xl font-outfit hero-heading opacity-0">
               Revolutionizing Business with{' '}

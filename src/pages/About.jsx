@@ -1,6 +1,11 @@
 // src/pages/About.jsx
-import React from 'react';
+import React, { useRef } from 'react';
 import { ShieldCheck, Compass, Target, Building } from 'lucide-react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const About = () => {
   const cards = [
@@ -24,31 +29,66 @@ const About = () => {
     }
   ];
 
+  const containerRef = useRef();
+
+  useGSAP(() => {
+    // Header Animation
+    gsap.fromTo('.about-header', 
+      { y: 30, opacity: 0 }, 
+      { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }
+    );
+    gsap.fromTo('.about-desc', 
+      { y: 20, opacity: 0 }, 
+      { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out', delay: 0.2 }
+    );
+
+    // Cards Animation
+    gsap.fromTo('.about-card', 
+      { y: 50, opacity: 0 }, 
+      { 
+        y: 0, opacity: 1, duration: 0.6, stagger: 0.2, ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.about-cards-section',
+          start: 'top 80%',
+        }
+      }
+    );
+
+    // Banner Animation
+    gsap.fromTo('.about-banner', 
+      { scale: 0.95, opacity: 0 }, 
+      { 
+        scale: 1, opacity: 1, duration: 0.8, ease: 'power2.out',
+        scrollTrigger: { trigger: '.about-banner-section', start: 'top 85%' }
+      }
+    );
+  }, { scope: containerRef });
+
   return (
-    <div className="space-y-0">
+    <div ref={containerRef} className="space-y-0">
       
       {/* 1. Header Pitch */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 text-center space-y-6">
-        <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl font-outfit">
+        <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl font-outfit about-header opacity-0">
           About{' '}
           <span className="bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">
             AI-Solution
           </span>
         </h1>
-        <p className="mx-auto max-w-2xl text-slate-400 font-inter text-base leading-relaxed">
+        <p className="mx-auto max-w-2xl text-slate-400 font-inter text-base leading-relaxed about-desc opacity-0">
           Uncovering intelligent tech solutions designed to improve digital workspaces, accelerate business efficiency, and support modern, scalable prototyping.
         </p>
       </section>
 
       {/* 2. Brand Identity Grid */}
-      <section className="border-y border-slate-200 bg-slate-50 py-20">
+      <section className="border-y border-slate-200 bg-slate-50 py-20 about-cards-section">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
           {cards.map((card, i) => {
             const Icon = card.icon;
             return (
               <div 
                 key={i} 
-                className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm shadow-slate-200/80 hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-100/60 transition-all duration-300"
+                className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm shadow-slate-200/80 hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-100/60 transition-all duration-300 about-card opacity-0"
               >
                 <div className={`h-10 w-10 flex items-center justify-center rounded-lg bg-slate-100 border border-slate-200 ${card.color} mb-6`}>
                   <Icon className="h-5 w-5" />
@@ -62,8 +102,8 @@ const About = () => {
       </section>
 
       {/* 3. Fictional Core values banner */}
-      <section className="px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl relative rounded-3xl border border-slate-900 bg-black p-8 sm:p-12 overflow-hidden shadow-xl">
+      <section className="px-4 py-16 sm:px-6 lg:px-8 about-banner-section">
+        <div className="mx-auto max-w-7xl relative rounded-3xl border border-slate-900 bg-black p-8 sm:p-12 overflow-hidden shadow-xl about-banner opacity-0">
           <div className="absolute top-0 right-0 h-48 w-48 -z-10 rounded-full bg-indigo-500/5 blur-[80px]"></div>
           
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">

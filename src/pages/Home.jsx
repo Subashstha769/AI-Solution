@@ -1,17 +1,49 @@
 // src/pages/Home.jsx
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { API_URL, apiFetch } from '../context/AuthContext';
 import AIHeroModel from '../components/AIHeroModel';
 import { Cpu, Bot, Rocket, Calendar, MapPin, Sparkles, ArrowRight } from 'lucide-react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Home = () => {
+  const containerRef = useRef();
+
+  useGSAP(() => {
+    // Hero Animations
+    const tl = gsap.timeline();
+    tl.fromTo('.hero-badge', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' })
+      .fromTo('.hero-heading', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, '-=0.4')
+      .fromTo('.hero-desc', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out' }, '-=0.4')
+      .fromTo('.hero-btn', { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, stagger: 0.1, ease: 'back.out(1.5)' }, '-=0.2');
+
+    // Core Competencies Animation
+    gsap.fromTo('.core-card', 
+      { y: 50, opacity: 0 }, 
+      { 
+        y: 0, opacity: 1, duration: 0.6, stagger: 0.2, ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.core-section',
+          start: 'top 80%',
+        }
+      }
+    );
+
+    // Events Animation
+    gsap.fromTo('.events-header', 
+      { x: -30, opacity: 0 }, 
+      { 
+        x: 0, opacity: 1, duration: 0.6, ease: 'power2.out',
+        scrollTrigger: { trigger: '.events-section', start: 'top 80%' }
+      }
+    );
+  }, { scope: containerRef });
   const [upcomingEvents, setUpcomingEvents] = useState([]);
   const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetchEvents();
-  }, []);
 
   const fetchEvents = async () => {
     try {
@@ -27,6 +59,10 @@ const Home = () => {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchEvents();
+  }, []);
 
   const features = [
     {
@@ -50,7 +86,7 @@ const Home = () => {
   ];
 
   return (
-    <div className="pb-20">
+    <div ref={containerRef} className="pb-20">
       
       {/* 1. Hero Block */}
       <section className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden py-16 lg:py-24">
@@ -62,13 +98,13 @@ const Home = () => {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_0.92fr] lg:px-8">
           <div className="space-y-8 text-center lg:text-left">
             {/* Badge */}
-            <div className="inline-flex items-center space-x-2 rounded-full border border-indigo-500/30 bg-indigo-500/5 px-4 py-1.5 text-xs font-semibold text-indigo-300 animate-fade-in">
+            <div className="inline-flex items-center space-x-2 rounded-full border border-indigo-500/30 bg-indigo-500/5 px-4 py-1.5 text-xs font-semibold text-indigo-300 animate-fade-in hero-badge opacity-0">
               <Sparkles className="h-3.5 w-3.5" />
               <span>Sunderland's Premier AI Startup Company</span>
             </div>
 
             {/* Heading */}
-            <h1 className="mx-auto max-w-4xl text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:mx-0 lg:text-7xl font-outfit">
+            <h1 className="mx-auto max-w-4xl text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:mx-0 lg:text-7xl font-outfit hero-heading opacity-0">
               Revolutionizing Business with{' '}
               <span className="bg-gradient-to-r from-indigo-400 via-violet-400 to-indigo-300 bg-clip-text text-transparent">
                 Artificial Intelligence
@@ -76,7 +112,7 @@ const Home = () => {
             </h1>
 
             {/* Description */}
-            <p className="mx-auto max-w-2xl text-base sm:text-lg text-slate-400 font-inter leading-relaxed lg:mx-0">
+            <p className="mx-auto max-w-2xl text-base sm:text-lg text-slate-400 font-inter leading-relaxed lg:mx-0 hero-desc opacity-0">
               AI-Solution crafts intelligent virtual assistants, delivers modern digital employee experiences, and executes affordable prototyping, helping companies increase performance and scale digital horizons.
             </p>
 
@@ -84,14 +120,14 @@ const Home = () => {
             <div className="flex flex-wrap justify-center gap-4 lg:justify-start">
               <Link
                 to="/services"
-                className="rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 hover:from-indigo-500 hover:to-violet-500 transition-all font-outfit cursor-pointer flex items-center space-x-2"
+                className="rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 hover:from-indigo-500 hover:to-violet-500 transition-all font-outfit cursor-pointer flex items-center space-x-2 hero-btn opacity-0"
               >
                 <span>Explore AI Solutions</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/contact"
-                className="rounded-xl border border-slate-800 bg-slate-900/60 px-6 py-3.5 text-sm font-semibold text-slate-300 hover:text-white hover:border-slate-700 transition-all backdrop-blur-sm cursor-pointer"
+                className="rounded-xl border border-slate-800 bg-slate-900/60 px-6 py-3.5 text-sm font-semibold text-slate-300 hover:text-white hover:border-slate-700 transition-all backdrop-blur-sm cursor-pointer hero-btn opacity-0"
               >
                 Get Free Consultation
               </Link>
@@ -103,7 +139,7 @@ const Home = () => {
       </section>
 
       {/* 2. Core Value Highlights */}
-      <section className="border-y border-slate-200 bg-slate-50 py-20">
+      <section className="border-y border-slate-200 bg-slate-50 py-20 core-section">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="text-center space-y-3">
             <h2 className="text-3xl font-bold tracking-tight text-slate-950 font-outfit sm:text-4xl">
@@ -120,7 +156,7 @@ const Home = () => {
               return (
                 <div 
                   key={feat.title} 
-                  className="group relative rounded-2xl border border-slate-200 bg-white p-8 shadow-sm shadow-slate-200/80 hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-100/60 transition-all hover:translate-y-[-4px] duration-300"
+                  className="group relative rounded-2xl border border-slate-200 bg-white p-8 shadow-sm shadow-slate-200/80 hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-100/60 transition-all hover:translate-y-[-4px] duration-300 core-card opacity-0"
                 >
                   <div className={`inline-flex h-12 w-12 items-center justify-center rounded-xl border ${feat.color} mb-6 transition-transform group-hover:scale-110`}>
                     <Icon className="h-6 w-6" />
@@ -135,8 +171,8 @@ const Home = () => {
       </section>
 
       {/* 3. Dynamic Upcoming Events Widget */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 space-y-12">
-        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
+      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 space-y-12 events-section">
+        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 events-header opacity-0">
           <div className="space-y-3">
             <h2 className="text-3xl font-bold tracking-tight text-white font-outfit sm:text-4xl">
               Upcoming Tech & Promo Events

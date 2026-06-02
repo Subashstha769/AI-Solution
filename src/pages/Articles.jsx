@@ -1,6 +1,11 @@
 // src/pages/Articles.jsx
-import React from 'react';
+import React, { useRef } from 'react';
 import { BookOpen, Calendar, User, ArrowRight } from 'lucide-react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Articles = () => {
   const articles = [
@@ -30,29 +35,55 @@ const Articles = () => {
     }
   ];
 
+  const containerRef = useRef();
+
+  useGSAP(() => {
+    // Header Animation
+    gsap.fromTo('.article-header', 
+      { y: 30, opacity: 0 }, 
+      { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }
+    );
+    gsap.fromTo('.article-desc', 
+      { y: 20, opacity: 0 }, 
+      { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out', delay: 0.2 }
+    );
+
+    // Cards Animation
+    gsap.fromTo('.article-card', 
+      { y: 50, opacity: 0 }, 
+      { 
+        y: 0, opacity: 1, duration: 0.6, stagger: 0.2, ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.article-grid',
+          start: 'top 80%',
+        }
+      }
+    );
+  }, { scope: containerRef });
+
   return (
-    <div className="space-y-0">
+    <div ref={containerRef} className="space-y-0">
       
       {/* 1. Header Pitch */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 text-center space-y-6">
-        <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl font-outfit">
+        <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl font-outfit article-header opacity-0">
           Technology{' '}
           <span className="bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">
             Articles
           </span>
         </h1>
-        <p className="mx-auto max-w-2xl text-slate-400 font-inter text-sm sm:text-base leading-relaxed">
+        <p className="mx-auto max-w-2xl text-slate-400 font-inter text-sm sm:text-base leading-relaxed article-desc opacity-0">
           Stay up to date with the latest innovations, secure programming protocols, and rapid software prototyping models from AI-Solution.
         </p>
       </section>
 
       {/* 2. Blog Grid */}
-      <section className="border-y border-slate-200 bg-slate-50 py-20">
+      <section className="border-y border-slate-200 bg-slate-50 py-20 article-grid">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
           {articles.map((art, index) => (
             <div 
               key={index} 
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm shadow-slate-200/80 hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-100/60 transition-all duration-300 group"
+              className="article-card opacity-0 flex flex-col justify-between rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm shadow-slate-200/80 hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-100/60 transition-all duration-300 group"
             >
               {/* Image header */}
               <div className="h-48 relative overflow-hidden">

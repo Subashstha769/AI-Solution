@@ -1,6 +1,11 @@
 // src/pages/Services.jsx
-import React from 'react';
+import React, { useRef } from 'react';
 import { Bot, Layers, Zap, Cpu, Code, Settings } from 'lucide-react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Services = () => {
   const serviceList = [
@@ -24,18 +29,46 @@ const Services = () => {
     }
   ];
 
+  const containerRef = useRef();
+
+  useGSAP(() => {
+    // Header Animation
+    gsap.fromTo('.services-header', 
+      { y: 30, opacity: 0 }, 
+      { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }
+    );
+    gsap.fromTo('.services-desc', 
+      { y: 20, opacity: 0 }, 
+      { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out', delay: 0.2 }
+    );
+
+    // Services Rows Animation
+    gsap.utils.toArray('.service-row').forEach((row) => {
+      gsap.fromTo(row, 
+        { y: 50, opacity: 0 }, 
+        { 
+          y: 0, opacity: 1, duration: 0.8, ease: 'power3.out',
+          scrollTrigger: {
+            trigger: row,
+            start: 'top 80%',
+          }
+        }
+      );
+    });
+  }, { scope: containerRef });
+
   return (
-    <div className="space-y-0">
+    <div ref={containerRef} className="space-y-0">
       
       {/* 1. Header Pitch */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 text-center space-y-6">
-        <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl font-outfit">
+        <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl font-outfit services-header opacity-0">
           Our{' '}
           <span className="bg-gradient-to-r from-indigo-400 via-violet-400 to-indigo-300 bg-clip-text text-transparent">
             AI Services
           </span>
         </h1>
-        <p className="mx-auto max-w-2xl text-slate-400 font-inter text-base sm:text-lg leading-relaxed">
+        <p className="mx-auto max-w-2xl text-slate-400 font-inter text-base sm:text-lg leading-relaxed services-desc opacity-0">
           Unlock the potential of Artificial Intelligence to elevate productivity, support your employee experiences, and validate prototypes with high agility.
         </p>
       </section>
@@ -50,7 +83,7 @@ const Services = () => {
             return (
               <div 
                 key={service.title}
-                className={`flex flex-col lg:flex-row gap-12 items-center justify-between ${
+                className={`service-row opacity-0 flex flex-col lg:flex-row gap-12 items-center justify-between ${
                   isEven ? '' : 'lg:flex-row-reverse'
                 }`}
               >

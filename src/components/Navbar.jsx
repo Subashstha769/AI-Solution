@@ -1,10 +1,31 @@
 // src/components/Navbar.jsx
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Menu, X, LogOut, LayoutDashboard, User as UserIcon } from 'lucide-react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 
 const Navbar = () => {
+  const navRef = useRef();
+
+  useGSAP(() => {
+    const tl = gsap.timeline();
+    tl.fromTo('.gsap-logo', 
+        { y: -20, opacity: 0 }, 
+        { y: 0, opacity: 1, duration: 0.5, ease: 'power2.out' }
+      )
+      .fromTo('.gsap-link', 
+        { y: -10, opacity: 0 }, 
+        { y: 0, opacity: 1, duration: 0.4, stagger: 0.05, ease: 'power2.out' }, 
+        '-=0.2'
+      )
+      .fromTo('.gsap-auth', 
+        { opacity: 0, scale: 0.9 }, 
+        { opacity: 1, scale: 1, duration: 0.3, stagger: 0.1, ease: 'back.out(1.7)' }, 
+        '-=0.2'
+      );
+  }, { scope: navRef });
   const { user, logout } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -32,10 +53,10 @@ const Navbar = () => {
   const isAuthorizedAdmin = user && user.role === 'admin' && user.email === 'subashstha769@gmail.com';
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-slate-900 bg-black/85 backdrop-blur-md">
+    <header ref={navRef} className="sticky top-0 z-40 w-full border-b border-slate-900 bg-black/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
-        <Link to="/" className="flex items-center space-x-2">
+        <Link to="/" className="flex items-center space-x-2 gsap-logo">
           <img
             src="./ai-solution%20logo.png"
             alt="AI Solution"
@@ -49,7 +70,7 @@ const Navbar = () => {
         {/* Desktop Navigation links */}
         <nav className="hidden lg:flex items-center space-x-6">
           {links.map((link) => (
-            <NavLink key={link.name} to={link.path} className={isActiveClass}>
+            <NavLink key={link.name} to={link.path} className={(props) => `${isActiveClass(props)} gsap-link block`}>
               {link.name}
             </NavLink>
           ))}
@@ -62,7 +83,7 @@ const Navbar = () => {
               {isAuthorizedAdmin ? (
                 <Link
                   to="/admin"
-                  className="flex items-center space-x-1 text-xs font-semibold rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 px-3 py-1.5 hover:bg-indigo-500/20 transition-all"
+                  className="flex items-center space-x-1 text-xs font-semibold rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 px-3 py-1.5 hover:bg-indigo-500/20 transition-all gsap-auth"
                 >
                   <LayoutDashboard className="h-3.5 w-3.5" />
                   <span>Admin Panel</span>
@@ -70,7 +91,7 @@ const Navbar = () => {
               ) : (
                 <Link
                   to="/my-inquiries"
-                  className="text-xs font-semibold text-slate-400 hover:text-indigo-400 transition-colors"
+                  className="text-xs font-semibold text-slate-400 hover:text-indigo-400 transition-colors gsap-auth"
                 >
                   My Inquiries
                 </Link>
@@ -83,7 +104,7 @@ const Navbar = () => {
 
               <button
                 onClick={handleLogout}
-                className="flex items-center space-x-1 text-xs font-medium text-slate-400 hover:text-red-400 px-2 py-1.5 rounded transition-colors cursor-pointer"
+                className="flex items-center space-x-1 text-xs font-medium text-slate-400 hover:text-red-400 px-2 py-1.5 rounded transition-colors cursor-pointer gsap-auth"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span>Logout</span>
@@ -93,13 +114,13 @@ const Navbar = () => {
             <div className="flex items-center space-x-3">
               <Link
                 to="/login"
-                className="text-sm font-medium text-slate-300 hover:text-white px-3 py-1.5 transition-colors"
+                className="text-sm font-medium text-slate-300 hover:text-white px-3 py-1.5 transition-colors gsap-auth"
               >
                 Sign In / Sign Up
               </Link>
               <Link
                 to="/admin-login"
-                className="text-xs font-semibold rounded-lg bg-indigo-600 px-3.5 py-2 text-white hover:bg-indigo-500 shadow-md shadow-indigo-600/15 transition-all"
+                className="text-xs font-semibold rounded-lg bg-indigo-600 px-3.5 py-2 text-white hover:bg-indigo-500 shadow-md shadow-indigo-600/15 transition-all gsap-auth"
               >
                 Admin
               </Link>

@@ -1,6 +1,11 @@
 // src/pages/Testimonials.jsx
-import React from 'react';
+import React, { useRef } from 'react';
 import { Star, Quote, MessageSquare } from 'lucide-react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Testimonials = () => {
   const testimonials = [
@@ -34,29 +39,64 @@ const Testimonials = () => {
     }
   ];
 
+  const containerRef = useRef();
+
+  useGSAP(() => {
+    // Header Animation
+    gsap.fromTo('.test-header', 
+      { y: 30, opacity: 0 }, 
+      { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }
+    );
+    gsap.fromTo('.test-desc', 
+      { y: 20, opacity: 0 }, 
+      { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out', delay: 0.2 }
+    );
+
+    // Cards Animation
+    gsap.fromTo('.test-card', 
+      { y: 50, opacity: 0 }, 
+      { 
+        y: 0, opacity: 1, duration: 0.6, stagger: 0.2, ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.test-grid',
+          start: 'top 80%',
+        }
+      }
+    );
+
+    // Feedback Invite Animation
+    gsap.fromTo('.test-invite', 
+      { scale: 0.95, opacity: 0 }, 
+      { 
+        scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(1.5)',
+        scrollTrigger: { trigger: '.test-invite-section', start: 'top 90%' }
+      }
+    );
+  }, { scope: containerRef });
+
   return (
-    <div className="space-y-0">
+    <div ref={containerRef} className="space-y-0">
       
       {/* 1. Header Pitch */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 text-center space-y-6">
-        <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl font-outfit">
+        <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl font-outfit test-header opacity-0">
           Customer{' '}
           <span className="bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">
             Feedback
           </span>
         </h1>
-        <p className="mx-auto max-w-2xl text-slate-400 font-inter text-sm sm:text-base leading-relaxed">
+        <p className="mx-auto max-w-2xl text-slate-400 font-inter text-sm sm:text-base leading-relaxed test-desc opacity-0">
           Discover how AI-Solution has supported fictional startup groups in enhancing employee efficiency, launching chatbots, and validating mockups.
         </p>
       </section>
 
       {/* 2. Grid */}
-      <section className="border-y border-slate-200 bg-slate-50 py-20">
+      <section className="border-y border-slate-200 bg-slate-50 py-20 test-grid">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
           {testimonials.map((test, index) => (
             <div 
               key={index} 
-              className="relative rounded-2xl border border-slate-200 bg-white p-8 shadow-sm shadow-slate-200/80 hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-100/60 transition-all duration-300 flex flex-col justify-between space-y-6"
+              className="test-card opacity-0 relative rounded-2xl border border-slate-200 bg-white p-8 shadow-sm shadow-slate-200/80 hover:border-indigo-300 hover:shadow-lg hover:shadow-indigo-100/60 transition-all duration-300 flex flex-col justify-between space-y-6"
             >
               <Quote className="h-8 w-8 text-indigo-500/20 absolute top-6 right-6" />
               
@@ -88,8 +128,8 @@ const Testimonials = () => {
       </section>
 
       {/* 3. Feedback Invitation Card */}
-      <section className="px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl rounded-2xl border border-indigo-500/10 bg-indigo-500/5 p-8 text-center space-y-4">
+      <section className="px-4 py-16 sm:px-6 lg:px-8 test-invite-section">
+        <div className="test-invite opacity-0 mx-auto max-w-2xl rounded-2xl border border-indigo-500/10 bg-indigo-500/5 p-8 text-center space-y-4">
           <MessageSquare className="mx-auto h-8 w-8 text-indigo-400 animate-pulse" />
           <h3 className="text-lg font-bold text-white font-outfit">Are You a Current Fictional Partner?</h3>
           <p className="text-xs text-slate-400 leading-relaxed font-inter">

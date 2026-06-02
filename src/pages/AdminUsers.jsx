@@ -15,10 +15,6 @@ const AdminUsers = () => {
   // Primary admin email constraint
   const PRIMARY_ADMIN_EMAIL = 'subashstha769@gmail.com';
 
-  useEffect(() => {
-    fetchUsers();
-  }, []);
-
   const fetchUsers = async () => {
     setLoading(true);
     try {
@@ -36,6 +32,10 @@ const AdminUsers = () => {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchUsers();
+  }, []);
 
   const handleDelete = async (id, email) => {
     // Double safety check

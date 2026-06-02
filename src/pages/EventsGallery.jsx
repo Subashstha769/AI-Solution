@@ -1,7 +1,12 @@
 // src/pages/EventsGallery.jsx
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { API_URL, apiFetch } from '../context/AuthContext';
 import { Calendar, MapPin, Sparkles, Image as ImageIcon, Camera } from 'lucide-react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const EventsGallery = () => {
   const [events, setEvents] = useState([]);
@@ -9,10 +14,6 @@ const EventsGallery = () => {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('events'); // 'events' or 'gallery'
   const [galleryFilter, setGalleryFilter] = useState('All');
-
-  useEffect(() => {
-    fetchData();
-  }, []);
 
   const fetchData = async () => {
     try {
@@ -36,6 +37,10 @@ const EventsGallery = () => {
     }
   };
 
+  useEffect(() => {
+    fetchData();
+  }, []);
+
   // Extract unique gallery categories for filtering
   const galleryCategories = ['All', ...new Set(gallery.map(item => item.category))];
 
@@ -43,24 +48,59 @@ const EventsGallery = () => {
     ? gallery
     : gallery.filter(item => item.category === galleryFilter);
 
+  const containerRef = useRef();
+
+  useGSAP(() => {
+    // Header Animation
+    gsap.fromTo('.events-gallery-header', 
+      { y: 30, opacity: 0 }, 
+      { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }
+    );
+    gsap.fromTo('.events-gallery-desc', 
+      { y: 20, opacity: 0 }, 
+      { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out', delay: 0.2 }
+    );
+    gsap.fromTo('.events-gallery-tabs', 
+      { y: 20, opacity: 0 }, 
+      { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out', delay: 0.4 }
+    );
+  }, { scope: containerRef });
+
+  // Re-run card animations when tab or filter changes, or loading finishes
+  useEffect(() => {
+    if (!loading) {
+      if (activeTab === 'events') {
+        gsap.fromTo('.event-card', 
+          { y: 30, opacity: 0, scale: 0.95 }, 
+          { y: 0, opacity: 1, scale: 1, duration: 0.5, stagger: 0.1, ease: 'power2.out' }
+        );
+      } else {
+        gsap.fromTo('.gallery-card', 
+          { y: 30, opacity: 0, scale: 0.95 }, 
+          { y: 0, opacity: 1, scale: 1, duration: 0.4, stagger: 0.1, ease: 'power2.out' }
+        );
+      }
+    }
+  }, [activeTab, galleryFilter, loading]);
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 space-y-12">
+    <div ref={containerRef} className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 space-y-12">
       
       {/* 1. Header Pitch */}
       <section className="text-center space-y-6">
-        <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl font-outfit">
+        <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl font-outfit events-gallery-header opacity-0">
           Events &{' '}
           <span className="bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">
             Gallery Showcase
           </span>
         </h1>
-        <p className="mx-auto max-w-2xl text-slate-400 font-inter text-sm sm:text-base leading-relaxed">
+        <p className="mx-auto max-w-2xl text-slate-400 font-inter text-sm sm:text-base leading-relaxed events-gallery-desc opacity-0">
           Aggregating dynamic promotional tech events and previous project images loaded directly from our MySQL database.
         </p>
       </section>
 
       {/* 2. Selection Tabs */}
-      <section className="flex justify-center border-b border-slate-900 pb-px">
+      <section className="flex justify-center border-b border-slate-900 pb-px events-gallery-tabs opacity-0">
         <div className="flex space-x-8">
           <button
             onClick={() => setActiveTab('events')}
@@ -123,7 +163,7 @@ const EventsGallery = () => {
                 return (
                   <div 
                     key={evt.id} 
-                    className="flex flex-col justify-between rounded-2xl border border-slate-900 bg-slate-950/40 overflow-hidden shadow-xl hover:border-indigo-500/10 transition-all duration-300 backdrop-blur-sm"
+                    className="event-card opacity-0 flex flex-col justify-between rounded-2xl border border-slate-900 bg-slate-950/40 overflow-hidden shadow-xl hover:border-indigo-500/10 transition-all duration-300 backdrop-blur-sm"
                   >
                     {/* Event Photo */}
                     <div className="h-48 relative overflow-hidden">
@@ -214,7 +254,7 @@ const EventsGallery = () => {
                 return (
                   <div 
                     key={item.id} 
-                    className="group rounded-2xl border border-slate-900 bg-slate-950/40 overflow-hidden shadow-xl hover:border-indigo-500/20 transition-all duration-300 backdrop-blur-sm"
+                    className="gallery-card opacity-0 group rounded-2xl border border-slate-900 bg-slate-950/40 overflow-hidden shadow-xl hover:border-indigo-500/20 transition-all duration-300 backdrop-blur-sm"
                   >
                     {/* Frame */}
                     <div className="h-60 overflow-hidden relative">

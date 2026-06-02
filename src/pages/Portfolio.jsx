@@ -1,6 +1,11 @@
 // src/pages/Portfolio.jsx
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Cpu, Bot, Rocket, ShieldAlert } from 'lucide-react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Portfolio = () => {
   const [filter, setFilter] = useState('All');
@@ -62,18 +67,46 @@ const Portfolio = () => {
     ? projects 
     : projects.filter(p => p.category === filter);
 
+  const containerRef = useRef();
+
+  useGSAP(() => {
+    // Header Animation
+    gsap.fromTo('.portfolio-header', 
+      { y: 30, opacity: 0 }, 
+      { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }
+    );
+    gsap.fromTo('.portfolio-desc', 
+      { y: 20, opacity: 0 }, 
+      { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out', delay: 0.2 }
+    );
+    gsap.fromTo('.portfolio-filter', 
+      { y: 20, opacity: 0 }, 
+      { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out', delay: 0.4 }
+    );
+  }, { scope: containerRef });
+
+  // Re-run card animations when filter changes
+  useEffect(() => {
+    gsap.fromTo('.portfolio-card', 
+      { y: 30, opacity: 0, scale: 0.95 }, 
+      { 
+        y: 0, opacity: 1, scale: 1, duration: 0.4, stagger: 0.1, ease: 'power2.out'
+      }
+    );
+  }, [filter]);
+
   return (
-    <div className="space-y-0">
+    <div ref={containerRef} className="space-y-0">
       
       {/* 1. Header Pitch */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 text-center space-y-6">
-        <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl font-outfit">
+        <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl font-outfit portfolio-header opacity-0">
           Our{' '}
           <span className="bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">
             Project Portfolio
           </span>
         </h1>
-        <p className="mx-auto max-w-2xl text-slate-400 font-inter text-sm sm:text-base leading-relaxed">
+        <p className="mx-auto max-w-2xl text-slate-400 font-inter text-sm sm:text-base leading-relaxed portfolio-desc opacity-0">
           Expose your business to previous technology accomplishments where we supported employee workflow increases, prototyping, and smart chatbot assistance.
         </p>
       </section>
@@ -81,7 +114,7 @@ const Portfolio = () => {
       {/* 2. Filter Pills */}
       <section className="border-y border-slate-200 bg-slate-50 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex flex-wrap justify-center gap-3 portfolio-filter opacity-0">
             {categories.map((cat) => (
               <button
                 key={cat}
@@ -103,8 +136,8 @@ const Portfolio = () => {
               const Icon = project.icon;
               return (
                 <div 
-                  key={index} 
-                  className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white hover:border-indigo-300 overflow-hidden shadow-sm shadow-slate-200/80 hover:shadow-lg hover:shadow-indigo-100/60 hover:translate-y-[-4px] transition-all duration-300"
+                  key={project.title} 
+                  className="portfolio-card opacity-0 flex flex-col justify-between rounded-2xl border border-slate-200 bg-white hover:border-indigo-300 overflow-hidden shadow-sm shadow-slate-200/80 hover:shadow-lg hover:shadow-indigo-100/60 hover:translate-y-[-4px] transition-all duration-300"
                 >
               
               {/* Card Top / Graphic Header */}

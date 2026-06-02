@@ -82,14 +82,17 @@ const Register = () => {
   };
 
   return (
-    <div className="border-y border-slate-200 bg-slate-50 min-h-[80vh] flex items-center justify-center py-16 px-4">
+    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 flex justify-center items-center">
 
-      {/* Card */}
-      <div className="w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-8 sm:p-10 shadow-sm shadow-slate-200/80">
+      {/* Glow backdrop bubble */}
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -z-10 h-96 w-96 rounded-full bg-indigo-500/5 blur-[120px]" />
+
+      {/* White Form Card */}
+      <div className="w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-8 sm:p-10 shadow-2xl relative overflow-hidden">
 
         {/* Header */}
         <div className="text-center space-y-3 mb-8">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-600">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-600">
             <UserPlus className="h-6 w-6" />
           </div>
           <h2 className="text-2xl font-bold tracking-tight text-slate-900 font-outfit">Create Account</h2>
@@ -100,8 +103,8 @@ const Register = () => {
 
         {success ? (
           <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-6 text-center space-y-3">
-            <div className="h-12 w-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
-              <Check className="h-6 w-6" />
+            <div className="h-10 w-10 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
+              <Check className="h-5 w-5" />
             </div>
             <h3 className="text-lg font-bold text-slate-900 font-outfit">Account Created Successfully!</h3>
             <p className="text-xs text-slate-500 font-inter leading-relaxed">{success}</p>
@@ -109,7 +112,6 @@ const Register = () => {
         ) : (
           <form onSubmit={handleSubmit} className="space-y-5">
 
-            {/* Full Name */}
             <div className="space-y-1.5">
               <label className={labelClass}>Full Name</label>
               <input type="text" name="name" value={formData.name} onChange={handleChange} placeholder="e.g. John Doe" className={inputClass} required />
@@ -126,7 +128,6 @@ const Register = () => {
               </div>
             </div>
 
-            {/* Password */}
             <div className="space-y-1.5">
               <label className={labelClass}>Password</label>
               <input
@@ -136,25 +137,25 @@ const Register = () => {
               />
             </div>
 
-            {/* Password strength */}
+            {/* Password strength widget — white inner */}
             {formData.password && (
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3 text-[10px] font-inter">
-                <div className="flex items-center justify-between">
+              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3 space-y-2 text-[10px] font-inter">
+                <div className="flex items-center justify-between mb-1">
                   <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Password Strength</span>
                   <span className={`text-[10px] font-bold ${strengthColor}`}>{strengthLabel}</span>
                 </div>
-                <div className="grid grid-cols-4 gap-1 h-1.5 w-full rounded-full overflow-hidden">
+                <div className="grid grid-cols-4 gap-1 h-1.5 w-full rounded-full overflow-hidden mb-2">
                   <div className={`h-full rounded-full transition-all duration-300 ${strengthScore >= 1 ? barColor : 'bg-slate-200'}`} />
                   <div className={`h-full rounded-full transition-all duration-300 ${strengthScore >= 2 ? barColor : 'bg-slate-200'}`} />
                   <div className={`h-full rounded-full transition-all duration-300 ${strengthScore >= 3 ? barColor : 'bg-slate-200'}`} />
                   <div className={`h-full rounded-full transition-all duration-300 ${strengthScore === 4 ? barColor : 'bg-slate-200'}`} />
                 </div>
                 {suggestions.length > 0 && (
-                  <p className="text-slate-500 leading-relaxed">
+                  <p className="text-slate-500 leading-relaxed mt-1 mb-2">
                     <span className="text-amber-600 font-semibold">Suggestion:</span> Add {suggestions.join(', ')}.
                   </p>
                 )}
-                <div className="grid grid-cols-2 gap-2 pt-1 border-t border-slate-200 mt-1">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-slate-200 mt-2">
                   {[
                     { label: 'Min 8 characters', ok: hasMinLen },
                     { label: '1 Upper case', ok: hasUpper },
@@ -170,7 +171,6 @@ const Register = () => {
               </div>
             )}
 
-            {/* Confirm Password */}
             <div className="space-y-1.5">
               <label className={labelClass}>Confirm Password</label>
               <input
@@ -186,7 +186,7 @@ const Register = () => {
                 }`}
                 required
               />
-              <div className="flex items-center pt-1">
+              <div className="flex items-center pt-1 pb-1">
                 <input
                   id="show-password-register"
                   type="checkbox"
@@ -208,7 +208,7 @@ const Register = () => {
 
             <button
               type="submit" disabled={loading}
-              className="w-full flex items-center justify-center space-x-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-3 text-xs font-semibold text-white shadow-md shadow-indigo-600/20 hover:from-indigo-500 hover:to-violet-500 disabled:opacity-50 transition-all cursor-pointer font-outfit"
+              className="w-full flex items-center justify-center space-x-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-3 text-xs font-semibold text-white shadow-lg shadow-indigo-600/15 hover:from-indigo-500 hover:to-violet-500 disabled:opacity-50 transition-all cursor-pointer font-outfit"
             >
               {loading ? (
                 <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />

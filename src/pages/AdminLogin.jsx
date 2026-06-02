@@ -45,22 +45,17 @@ const AdminLogin = () => {
   };
 
   return (
-    <div className="border-y border-slate-200 bg-slate-50 min-h-[80vh] flex items-center justify-center py-16 px-4">
+    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 flex justify-center items-center">
 
-      {/* Card */}
-      <div className="w-full max-w-md rounded-3xl border border-red-200 bg-white p-8 sm:p-10 shadow-sm shadow-red-100/80">
+      {/* Glow backdrop bubble */}
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -z-10 h-96 w-96 rounded-full bg-violet-500/5 blur-[120px]" />
 
-        {/* Restricted badge */}
-        <div className="flex justify-center mb-6">
-          <span className="inline-flex items-center space-x-1.5 rounded-full bg-red-50 border border-red-200 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-red-500 font-outfit">
-            <ShieldAlert className="h-3 w-3" />
-            <span>Restricted Access</span>
-          </span>
-        </div>
+      {/* White Form Card */}
+      <div className="w-full max-w-md rounded-3xl border border-red-200 bg-white p-8 sm:p-10 shadow-2xl relative overflow-hidden">
 
         {/* Header */}
         <div className="text-center space-y-3 mb-8">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 border border-red-200 text-red-500">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 border border-red-200 text-red-500">
             <ShieldAlert className="h-6 w-6" />
           </div>
           <h2 className="text-2xl font-bold tracking-tight text-slate-900 font-outfit">Admin Portal</h2>
@@ -118,7 +113,7 @@ const AdminLogin = () => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full flex items-center justify-center space-x-2 rounded-xl bg-gradient-to-r from-red-600 to-violet-700 px-4 py-3 text-xs font-semibold text-white shadow-md shadow-red-600/20 hover:from-red-500 hover:to-violet-600 disabled:opacity-50 transition-all cursor-pointer font-outfit"
+            className="w-full flex items-center justify-center space-x-2 rounded-xl bg-gradient-to-r from-red-600 to-violet-700 px-4 py-3 text-xs font-semibold text-white shadow-lg shadow-red-600/15 hover:from-red-500 hover:to-violet-600 disabled:opacity-50 transition-all cursor-pointer font-outfit"
           >
             {loading ? (
               <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
@@ -127,9 +122,9 @@ const AdminLogin = () => {
             )}
           </button>
 
-          <div className="border-t border-slate-200 pt-4 flex items-center justify-between text-xs font-inter text-slate-400">
+          <div className="border-t border-slate-200 pt-4 flex items-center justify-between text-xs font-inter text-slate-500">
             <span>Primary Admin Email Required</span>
-            <div className="flex items-center space-x-1 text-[10px]">
+            <div className="flex items-center space-x-1 text-[10px] text-slate-400">
               <ShieldCheck className="h-4 w-4 text-red-400" />
               <span>Double MFA OTP Enforced</span>
             </div>

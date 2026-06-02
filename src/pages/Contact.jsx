@@ -61,10 +61,10 @@ const Contact = () => {
   };
 
   return (
-    <div className="space-y-0">
+    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 space-y-12">
 
-      {/* 1. Header */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 text-center space-y-6">
+      {/* 1. Header Pitch */}
+      <section className="text-center space-y-6">
         <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl font-outfit">
           Get in{' '}
           <span className="bg-gradient-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">
@@ -76,147 +76,136 @@ const Contact = () => {
         </p>
       </section>
 
-      {/* 2. Content Split Pane */}
-      <section className="border-y border-slate-200 bg-slate-50 py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+      {/* 2. Content split pane */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
 
-          {/* Left: HQ Info */}
-          <div className="lg:col-span-5 rounded-3xl border border-slate-200 bg-white p-8 sm:p-10 flex flex-col justify-between space-y-10 shadow-sm shadow-slate-200/80">
-            <div className="space-y-4">
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-500/10 border border-indigo-200 text-indigo-600">
-                <Mail className="h-5 w-5" />
+        {/* Left: HQ info — keep dark */}
+        <div className="lg:col-span-5 rounded-3xl border border-slate-900 bg-slate-950/40 p-8 sm:p-10 flex flex-col justify-between space-y-10 backdrop-blur-sm shadow-xl">
+          <div className="space-y-6">
+            <h2 className="text-2xl font-bold text-white font-outfit">AI-Solution HQ</h2>
+            <p className="text-xs text-slate-400 leading-relaxed font-inter">
+              Leverage artificial intelligence to simplify workflow barriers. Speak to our staff to organize a prototyping session, evaluate Conversational chatbots, or audit workspace satisfying metrics.
+            </p>
+          </div>
+
+          <div className="space-y-4 text-xs text-slate-300 font-inter">
+            <div className="flex items-start space-x-3">
+              <MapPin className="h-5 w-5 text-indigo-500 shrink-0 mt-0.5" />
+              <div>
+                <p className="font-semibold text-white">Office Coordinates</p>
+                <p className="mt-1 text-slate-400">Sunderland Software Centre, Tavistock Place, Sunderland, SR1 1PB, Tyne & Wear, United Kingdom</p>
               </div>
-              <h2 className="text-2xl font-bold text-slate-900 font-outfit">AI-Solution HQ</h2>
-              <p className="text-xs text-slate-500 leading-relaxed font-inter">
-                Leverage artificial intelligence to simplify workflow barriers. Speak to our staff to organize a prototyping session, evaluate Conversational chatbots, or audit workspace satisfaction metrics.
+            </div>
+            <div className="flex items-start space-x-3">
+              <Phone className="h-5 w-5 text-indigo-500 shrink-0 mt-0.5" />
+              <div>
+                <p className="font-semibold text-white">Call Channels</p>
+                <p className="mt-1 text-slate-400">+44 191 123 4567</p>
+              </div>
+            </div>
+            <div className="flex items-start space-x-3">
+              <Mail className="h-5 w-5 text-indigo-500 shrink-0 mt-0.5" />
+              <div>
+                <p className="font-semibold text-white">Secure E-Mail</p>
+                <p className="mt-1 text-slate-400">info@ai-solution.com</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="border-t border-slate-900 pt-6 flex items-center space-x-2 text-[10px] text-slate-500 font-inter">
+            <ShieldCheck className="h-4 w-4 text-indigo-400 shrink-0" />
+            <span>Google reCAPTCHA v3 Spam Protection Active</span>
+          </div>
+        </div>
+
+        {/* Right: White Form Card */}
+        <div className="lg:col-span-7 rounded-3xl border border-slate-200 bg-white p-8 sm:p-10 shadow-xl">
+          {success ? (
+            <div className="h-full flex flex-col items-center justify-center text-center space-y-4 py-12">
+              <div className="h-16 w-16 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center">
+                <CheckCircle className="h-8 w-8 text-emerald-500" />
+              </div>
+              <h3 className="text-2xl font-bold text-slate-900 font-outfit">Inquiry Received!</h3>
+              <p className="text-sm text-slate-500 max-w-md font-inter leading-relaxed">
+                Thank you for contacting AI-Solution. Your data has been recorded in our MySQL database. An authorized support officer will coordinate feedback and reach out shortly.
               </p>
+              <button
+                onClick={() => setSuccess(false)}
+                className="mt-4 rounded-xl bg-slate-100 border border-slate-200 px-6 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-200 transition-all cursor-pointer font-outfit"
+              >
+                Submit Another Inquiry
+              </button>
             </div>
+          ) : (
+            <form onSubmit={handleSubmit} autoComplete="off" className="space-y-6">
 
-            <div className="space-y-5 text-xs font-inter">
-              <div className="flex items-start space-x-3">
-                <div className="h-8 w-8 flex items-center justify-center rounded-lg bg-indigo-50 border border-indigo-100 shrink-0 mt-0.5">
-                  <MapPin className="h-4 w-4 text-indigo-500" />
-                </div>
-                <div>
-                  <p className="font-semibold text-slate-800">Office Coordinates</p>
-                  <p className="mt-1 text-slate-500 leading-relaxed">Sunderland Software Centre, Tavistock Place, Sunderland, SR1 1PB, Tyne & Wear, United Kingdom</p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-3">
-                <div className="h-8 w-8 flex items-center justify-center rounded-lg bg-indigo-50 border border-indigo-100 shrink-0 mt-0.5">
-                  <Phone className="h-4 w-4 text-indigo-500" />
-                </div>
-                <div>
-                  <p className="font-semibold text-slate-800">Call Channels</p>
-                  <p className="mt-1 text-slate-500">+44 191 123 4567</p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-3">
-                <div className="h-8 w-8 flex items-center justify-center rounded-lg bg-indigo-50 border border-indigo-100 shrink-0 mt-0.5">
-                  <Mail className="h-4 w-4 text-indigo-500" />
-                </div>
-                <div>
-                  <p className="font-semibold text-slate-800">Secure E-Mail</p>
-                  <p className="mt-1 text-slate-500">info@ai-solution.com</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="border-t border-slate-200 pt-5 flex items-center space-x-2 text-[10px] text-slate-400 font-inter">
-              <ShieldCheck className="h-4 w-4 text-indigo-500 shrink-0" />
-              <span>Google reCAPTCHA v3 Spam Protection Active</span>
-            </div>
-          </div>
-
-          {/* Right: Form */}
-          <div className="lg:col-span-7 rounded-3xl border border-slate-200 bg-white p-8 sm:p-10 shadow-sm shadow-slate-200/80">
-            {success ? (
-              <div className="h-full flex flex-col items-center justify-center text-center space-y-4 py-12">
-                <div className="h-16 w-16 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center">
-                  <CheckCircle className="h-8 w-8 text-emerald-500" />
-                </div>
-                <h3 className="text-2xl font-bold text-slate-900 font-outfit">Inquiry Received!</h3>
-                <p className="text-sm text-slate-500 max-w-md font-inter leading-relaxed">
-                  Thank you for contacting AI-Solution. Your data has been recorded in our MySQL database. An authorized support officer will coordinate feedback and reach out shortly.
-                </p>
-                <button
-                  onClick={() => setSuccess(false)}
-                  className="mt-4 rounded-xl bg-slate-100 border border-slate-200 px-6 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-200 transition-all cursor-pointer font-outfit"
-                >
-                  Submit Another Inquiry
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} autoComplete="off" className="space-y-5">
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div className="space-y-1.5">
-                    <label className={labelClass}>Full Name</label>
-                    <input type="text" name="name" value={formData.name} onChange={handleChange} autoComplete="off" placeholder="e.g. John Doe" className={inputClass} required />
-                  </div>
-                  <div className="space-y-1.5">
-                    <label className={labelClass}>E-mail Address</label>
-                    <input type="email" name="email" value={formData.email} onChange={handleChange} autoComplete="off" placeholder="e.g. john@company.com" className={inputClass} required />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div className="space-y-1.5">
-                    <label className={labelClass}>Phone Number</label>
-                    <input type="tel" name="phone" value={formData.phone} onChange={handleChange} autoComplete="off" placeholder="e.g. +44 7700 900077" className={inputClass} required />
-                  </div>
-                  <div className="space-y-1.5">
-                    <label className={labelClass}>Company Name</label>
-                    <input type="text" name="company_name" value={formData.company_name} onChange={handleChange} autoComplete="off" placeholder="e.g. Wearside Automations" className={inputClass} required />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div className="space-y-1.5">
-                    <label className={labelClass}>Country</label>
-                    <input type="text" name="country" value={formData.country} onChange={handleChange} list="contact-country-options" autoComplete="off" placeholder="Start typing or select a country" className={inputClass} required />
-                    <datalist id="contact-country-options">
-                      {COUNTRIES.map(c => <option key={c} value={c} />)}
-                    </datalist>
-                  </div>
-                  <div className="space-y-1.5">
-                    <label className={labelClass}>Job Title</label>
-                    <input type="text" name="job_title" value={formData.job_title} onChange={handleChange} autoComplete="off" placeholder="e.g. Technical Director" className={inputClass} required />
-                  </div>
-                </div>
-
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="space-y-1.5">
-                  <label className={labelClass}>Job / Prototyping Details</label>
-                  <textarea
-                    name="job_details" rows={4} value={formData.job_details} onChange={handleChange} autoComplete="off"
-                    placeholder="Outline your AI virtual assistant or software prototyping requirements here..."
-                    className="w-full px-4 py-3 text-xs rounded-xl border border-slate-200 bg-white text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition-all resize-y"
-                    required
-                  />
+                  <label className={labelClass}>Full Name</label>
+                  <input type="text" name="name" value={formData.name} onChange={handleChange} autoComplete="off" placeholder="e.g. John Doe" className={inputClass} required />
                 </div>
+                <div className="space-y-1.5">
+                  <label className={labelClass}>E-mail Address</label>
+                  <input type="email" name="email" value={formData.email} onChange={handleChange} autoComplete="off" placeholder="e.g. john@company.com" className={inputClass} required />
+                </div>
+              </div>
 
-                {error && (
-                  <div className="rounded-xl bg-red-50 border border-red-200 p-3 text-center text-xs font-semibold text-red-600">
-                    {error}
-                  </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="space-y-1.5">
+                  <label className={labelClass}>Phone Number</label>
+                  <input type="tel" name="phone" value={formData.phone} onChange={handleChange} autoComplete="off" placeholder="e.g. +44 7700 900077" className={inputClass} required />
+                </div>
+                <div className="space-y-1.5">
+                  <label className={labelClass}>Company Name</label>
+                  <input type="text" name="company_name" value={formData.company_name} onChange={handleChange} autoComplete="off" placeholder="e.g. Wearside Automations" className={inputClass} required />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="space-y-1.5">
+                  <label className={labelClass}>Country</label>
+                  <input type="text" name="country" value={formData.country} onChange={handleChange} list="contact-country-options" autoComplete="off" placeholder="Start typing or select a country" className={inputClass} required />
+                  <datalist id="contact-country-options">
+                    {COUNTRIES.map(c => <option key={c} value={c} />)}
+                  </datalist>
+                </div>
+                <div className="space-y-1.5">
+                  <label className={labelClass}>Job Title</label>
+                  <input type="text" name="job_title" value={formData.job_title} onChange={handleChange} autoComplete="off" placeholder="e.g. Technical Director" className={inputClass} required />
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <label className={labelClass}>Job / Prototyping Details</label>
+                <textarea
+                  name="job_details" rows={4} value={formData.job_details} onChange={handleChange} autoComplete="off"
+                  placeholder="Outline your AI virtual assistant or software prototyping requirements here..."
+                  className="w-full px-4 py-3 text-xs rounded-xl border border-slate-200 bg-white text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition-all resize-y"
+                  required
+                />
+              </div>
+
+              {error && (
+                <div className="rounded-xl bg-red-50 border border-red-200 p-3 text-center text-xs font-semibold text-red-600">
+                  {error}
+                </div>
+              )}
+
+              <button
+                type="submit" disabled={loading}
+                className="w-full flex items-center justify-center space-x-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-3 font-semibold text-white text-xs hover:from-indigo-500 hover:to-violet-500 shadow-md shadow-indigo-600/15 disabled:opacity-50 transition-all cursor-pointer font-outfit"
+              >
+                {loading ? (
+                  <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                ) : (
+                  <>
+                    <Send className="h-4 w-4" />
+                    <span>Submit Secure Inquiry</span>
+                  </>
                 )}
-
-                <button
-                  type="submit" disabled={loading}
-                  className="w-full flex items-center justify-center space-x-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-3 font-semibold text-white text-xs hover:from-indigo-500 hover:to-violet-500 shadow-md shadow-indigo-600/20 disabled:opacity-50 transition-all cursor-pointer font-outfit"
-                >
-                  {loading ? (
-                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                  ) : (
-                    <>
-                      <Send className="h-4 w-4" />
-                      <span>Submit Secure Inquiry</span>
-                    </>
-                  )}
-                </button>
-              </form>
-            )}
-          </div>
+              </button>
+            </form>
+          )}
         </div>
       </section>
     </div>

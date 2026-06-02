@@ -143,7 +143,7 @@ const OTPModal = () => {
               maxLength={6}
               value={code}
               onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
-              placeholder="e.g. 123456"
+              placeholder="------"
               className="w-full tracking-[1.5em] text-center font-mono font-bold text-2xl px-4 py-3 rounded-xl border border-slate-700 bg-slate-950 text-white placeholder-slate-600 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
               autoFocus
               required

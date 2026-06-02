@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { LogIn, ShieldCheck } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 
 const inputClass = "w-full px-4 py-2.5 text-xs rounded-xl border border-slate-200 bg-white text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition-all";
 const labelClass = "text-[10px] font-bold uppercase tracking-wider text-slate-500 font-outfit";
@@ -31,7 +31,7 @@ const Login = () => {
       } else {
         setError(data.message || 'Login failed. Please verify credentials.');
       }
-    } catch (err) {
+    } catch {
       setError('An error occurred during communication. Check database/XAMPP server.');
     } finally {
       setLoading(false);

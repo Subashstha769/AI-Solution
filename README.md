@@ -1,93 +1,110 @@
 # AI Solution
 
-Modern responsive web application for **AI Solution** (Sunderland) — React + Tailwind frontend, PHP MVC API, MySQL database.
+Modern responsive web application for **AI Solution** (Sunderland) — React + Tailwind CSS frontend, PHP MVC API, MySQL database.
 
-## Tech stack
+## Technical Stack
 
-- **Frontend:** React 19, Vite, Tailwind CSS, React Router
-- **Backend:** PHP (MVC), PHPMailer, PHP sessions
+- **Frontend:** React 19, Vite, Tailwind CSS, React Router 7
+- **Backend:** PHP (MVC), PHPMailer, PHP Sessions
 - **Database:** MySQL / MariaDB (XAMPP)
 - **Security:** bcrypt, MFA (email OTP), Google reCAPTCHA v3
 
-## Setup (XAMPP)
+---
 
-### 1. Database
+## Directory Structure
 
-1. Start **Apache** and **MySQL** in XAMPP.
-2. Open phpMyAdmin → import `database.sql` (creates `ai_solution` DB + seed data).
+```
+ai-solution/
+├── api/             # PHP MVC backend (routing, controllers, database models)
+│   ├── config/      # Configuration files (Database, Mail, reCAPTCHA keys)
+│   ├── controllers/ # API Endpoint logic
+│   ├── core/        # Core framework classes
+│   ├── logs/        # System logs (OTP logs, email error logs)
+│   ├── models/      # Database interaction models
+│   └── uploads/     # Writable directory for user-uploaded event and gallery images
+├── dist/            # Compiled production build (after running npm run build)
+├── public/          # Public static assets (favicon, logo, icons)
+├── src/             # React frontend source files
+├── .htaccess        # Apache server configuration (API routing, static serving, SPA fallback)
+└── database.sql     # Database schema and initial seeds
+```
 
-### 2. Frontend build
+---
 
+## Local Installation (XAMPP Setup)
+
+### 1. Database Setup
+1. Start **Apache** and **MySQL** services in the XAMPP Control Panel.
+2. Open phpMyAdmin (`http://localhost/phpmyadmin`).
+3. Create a new database named `ai_solution`.
+4. Import `database.sql` to generate the table structures and seed default configurations.
+
+### 2. Frontend Installation & Build
+Install project dependencies and build the static assets:
 ```bash
 npm install
 npm run build
 ```
+Vite compiles the frontend files to the `dist/` directory, which is served by Apache via the root `.htaccess` file.
 
-Built files go to `dist/` — served by root `.htaccess`.
+### 3. Running the Application
+- **Production (XAMPP):** Access the application at `http://localhost/ai-solution/`
+- **Development:** Run the Vite development server:
+  ```bash
+  npm run dev
+  ```
+  Access the local development server at `http://localhost:5173/ai-solution/` (API requests are automatically proxied to the Apache backend).
 
-### 3. Access the app
+---
 
-- **Production (XAMPP):** http://localhost/ai-solution/
-- **Development:** `npm run dev` → http://localhost:5173/ai-solution/ (API proxied to Apache)
+## Multi-Factor Authentication (MFA) & SMTP Configuration
 
+After logging in, a 6-digit OTP code is sent via **SMTP** to your account email address.
 
-## MFA / OTP (Gmail)
+### Local Development Log
+For local testing or if email delivery is not configured, developers can read the generated OTP codes directly from the local log file:
+- **OTP Logs:** `api/logs/otp.log`
+- **SMTP Error Logs:** `api/logs/mail-error.log`
 
-After login, a 6-digit OTP is sent via **Gmail SMTP** to your account email.
-
-### If email does not arrive
-
-1. **Check Spam/Junk** in Gmail.
-2. **Read the local log** (always written on XAMPP): `api/logs/otp.log`
-3. **Check SMTP errors**: `api/logs/mail-error.log`
-
-### Fix Gmail delivery (required for real emails)
-
-Google rejected the current app password (`SMTP Error: Could not authenticate`). Create a **new App Password**:
-
-1. Open https://myaccount.google.com/apppasswords (2-Step Verification must be ON).
-2. Create app password for **Mail** → name **AI Solution**.
-3. Copy the 16-character password.
-4. Copy the example file:
+### SMTP Setup
+To enable real email delivery, configure your SMTP settings by creating a `mail.local.php` file:
+1. Copy the example template:
    ```bash
    cp api/config/mail.local.php.example api/config/mail.local.php
    ```
-5. Paste the new password into `api/config/mail.local.php`.
-6. Test:
-   ```bash
-   /Applications/XAMPP/xamppfiles/bin/php api/tools/test-smtp.php
+2. Open `api/config/mail.local.php` and configure your SMTP credentials using placeholders (e.g. use your personal Gmail App Password for SMTP authentication):
+   ```php
+   return [
+       'smtp' => [
+           'username' => 'your-email@example.com',
+           'password' => 'your-secure-app-password',
+           'from_email' => 'your-email@example.com',
+           'from_name' => 'AI Solution',
+       ],
+   ];
    ```
-   You should see `SUCCESS` and receive a test email.
+3. Test your SMTP configuration by running the command-line utility:
+   ```bash
+   php api/tools/test-smtp.php
+   ```
+
+---
+
+## Google reCAPTCHA v3 Integration
+
+Form submissions (such as contact inquiries and authentication actions) are secured with Google reCAPTCHA v3.
+- Key configurations are located in `api/config/keys.php`.
+- In your Google reCAPTCHA Admin Console, ensure the following domains are registered:
+  - `localhost`
+  - `127.0.0.1`
+- For live production deployment, add your domain hostname.
+
+---
 
 ## Features
 
-- Public marketing pages (Home, About, Services, Portfolio, etc.)
-- Contact inquiries (no account required) + reCAPTCHA v3
-- Optional user registration / login with MFA
-- **My Inquiries** — logged-in users see submissions matching their email
-- Admin dashboard: inquiries, events, gallery, users
-
-## Google reCAPTCHA v3
-
-Keys are in `api/config/keys.php` (label: **www.aisolution.com**). In the [Google reCAPTCHA Admin Console](https://www.google.com/recaptcha/admin), ensure these **domains** are allowed:
-
-- `localhost`
-- `127.0.0.1`
-
-If using Vite dev server, also add `localhost:5173`. For production, add your live hostname (e.g. `www.aisolution.com`).
-
-Without registered domains, the browser cannot generate tokens and forms will fail security checks.
-
-## API base URL
-
-`/ai-solution/api` — all frontend requests use `credentials: 'include'` for session cookies.
-
-## Project structure
-
-```
-ai-solution/
-├── api/           PHP MVC backend
-├── dist/          Production build (after npm run build)
-├── src/           React source
-└── database.sql   MySQL schema + seeds
-```
+- **Public Marketing Pages:** Interactive views including Home, About, Services, Portfolio, Articles, and Events.
+- **AI Virtual Assistant Chatbot:** Floating interactive chat helper (dynamically hidden on all admin views to keep the admin interface clean).
+- **Contact Inquiries:** Submit prototyping and consulting inquiries with reCAPTCHA verification.
+- **My Inquiries Dashboard:** Logged-in clients can view, track, and manage all requests submitted under their email address.
+- **Secure Admin Panel:** Dedicated tools for authorized managers to moderate inquiries, publish events, upload gallery photos, and configure user accounts.

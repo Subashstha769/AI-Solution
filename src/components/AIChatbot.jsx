@@ -1,8 +1,16 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { MessageSquare, X, Send, Bot, User } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 import { generateAIResponse } from '../utils/aiLogic';
 
 const AIChatbot = () => {
+  const location = useLocation();
+  
+  // Do not render the chatbot on admin panel routes
+  if (location.pathname.startsWith('/admin')) {
+    return null;
+  }
+
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
     { id: 1, text: "Hi! I'm the AI-Solution virtual assistant. I can help you explore our digital employee experience tools and rapid prototyping software. How can I assist you today?", sender: 'ai' }

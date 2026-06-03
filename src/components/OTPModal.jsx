@@ -11,7 +11,7 @@ const OTPModal = () => {
   const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(false);
   const [timer, setTimer] = useState(60); // Resend cooldown timer
-  
+
   const [shouldNavigateAdmin, setShouldNavigateAdmin] = useState(false);
   const [shouldNavigateHome, setShouldNavigateHome] = useState(false);
 
@@ -44,7 +44,7 @@ const OTPModal = () => {
     e.preventDefault();
     setError('');
     setSuccess('');
-    
+
     if (code.length !== 6 || isNaN(code)) {
       setError('Please enter a valid 6-digit verification code.');
       return;
@@ -74,7 +74,7 @@ const OTPModal = () => {
     if (timer > 0) return;
     setError('');
     setSuccess('');
-    
+
     try {
       const data = await resendOtp();
       if (data.success) {
@@ -91,14 +91,14 @@ const OTPModal = () => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop blur overlay */}
-      <div 
+      <div
         className="absolute inset-0 bg-slate-950/80 backdrop-blur-md transition-opacity"
         onClick={() => setMfaTemp(false)}
       ></div>
 
       {/* Glassmorphism Modal Body */}
       <div className="relative w-full max-w-md transform overflow-hidden rounded-2xl border border-indigo-500/20 bg-slate-900/90 p-8 text-left shadow-2xl backdrop-blur-xl transition-all">
-        
+
         {/* Title */}
         <div className="text-center">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-indigo-500/10 text-indigo-400">
@@ -180,13 +180,12 @@ const OTPModal = () => {
           <button
             onClick={handleResend}
             disabled={timer > 0}
-            className={`font-semibold transition-colors cursor-pointer ${
-              timer > 0 ? 'text-slate-600 cursor-not-allowed' : 'text-indigo-400 hover:text-indigo-300'
-            }`}
+            className={`font-semibold transition-colors cursor-pointer ${timer > 0 ? 'text-slate-600 cursor-not-allowed' : 'text-indigo-400 hover:text-indigo-300'
+              }`}
           >
             {timer > 0 ? `Resend code in ${timer}s` : "Resend Verification Code"}
           </button>
-          
+
           <button
             onClick={() => setMfaTemp(false)}
             className="text-slate-500 hover:text-slate-400 font-medium transition-colors cursor-pointer"

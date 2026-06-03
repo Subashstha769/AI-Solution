@@ -58,7 +58,7 @@ const Navbar = () => {
         {/* Logo */}
         <Link to="/" className="flex items-center space-x-2 gsap-logo">
           <img
-            src="./ai-solution%20logo.png"
+            src="/ai-solution/ai-solution%20logo.png"
             alt="AI Solution"
             className="h-8 w-8 rounded-full object-cover"
           />

@@ -16,7 +16,7 @@ const Footer = () => {
           <div className="space-y-4">
             <Link to="/" className="flex items-center space-x-2">
               <img
-                src="./ai-solution%20logo.png"
+                src="/ai-solution/ai-solution%20logo.png"
                 alt="AI Solution"
                 className="h-7 w-7 rounded-full object-cover"
               />

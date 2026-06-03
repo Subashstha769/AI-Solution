@@ -34,3 +34,10 @@ api/vendor/PHPMailer/src/*
 *.njsproj
 *.sln
 *.sw?
+
+# Uploaded assets
+api/uploads/gallery/*
+!api/uploads/gallery/.gitkeep
+api/uploads/events/*
+!api/uploads/events/.gitkeep
+

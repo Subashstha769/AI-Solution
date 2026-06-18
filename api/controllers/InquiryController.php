@@ -108,13 +108,27 @@ class InquiryController extends Controller
             // Update status in database
             $this->inquiryModel->updateStatus($id, $status);
 
-            // Send email notification to user (both registered & unregistered)
-            require_once __DIR__ . '/../core/Mailer.php';
-            Mailer::sendInquiryStatusEmail($inquiry['email'], $inquiry['name'], $inquiry['job_title'], $status);
+            // Trigger background CLI process to send email notification asynchronously (non-blocking)
+            $phpBinary = '/Applications/XAMPP/xamppfiles/bin/php';
+            if (!is_executable($phpBinary)) {
+                $phpBinary = 'php'; // fallback to path
+            }
+
+            $workerPath = __DIR__ . '/../tools/send-mail-worker.php';
+            $cmd = sprintf(
+                '%s %s %s %s %s %s > /dev/null 2>&1 &',
+                escapeshellcmd($phpBinary),
+                escapeshellarg($workerPath),
+                escapeshellarg($inquiry['email']),
+                escapeshellarg($inquiry['name']),
+                escapeshellarg($inquiry['job_title']),
+                escapeshellarg($status)
+            );
+            exec($cmd);
 
             $this->json([
                 'success' => true,
-                'message' => 'Inquiry status updated successfully and user notified!'
+                'message' => 'Inquiry status updated successfully and notification queued!'
             ]);
         } catch (Exception $e) {
             $this->json(['success' => false, 'message' => 'Failed to update inquiry status.'], 500);

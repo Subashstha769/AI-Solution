@@ -138,7 +138,7 @@ class Mailer {
                     <span style='font-size: 24px; font-weight: bold; color: {$colors['text']};'>{$statusLabel}</span>
                 </div>
                 
-                <p style='font-size: 16px; color: #374151;'>If you are a registered user, you can view the complete history and details of your inquiries by logging into your dashboard.</p>
+                <p style='font-size: 16px; color: #374151;'>For more updates, stay connected. We will be notifying you through email.</p>
                 <p style='font-size: 14px; color: #6b7280; margin-top: 30px; border-top: 1px solid #f3f4f6; padding-top: 15px; text-align: center;'>This is an automated notification. Please do not reply directly to this email.</p>
             </div>";
     }

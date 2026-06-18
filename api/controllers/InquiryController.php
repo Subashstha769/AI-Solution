@@ -99,10 +99,22 @@ class InquiryController extends Controller
         }
 
         try {
+            // Retrieve the inquiry first to get user's email, name, and ticket details
+            $inquiry = $this->inquiryModel->getById($id);
+            if (!$inquiry) {
+                $this->json(['success' => false, 'message' => 'Inquiry not found.'], 404);
+            }
+
+            // Update status in database
             $this->inquiryModel->updateStatus($id, $status);
+
+            // Send email notification to user (both registered & unregistered)
+            require_once __DIR__ . '/../core/Mailer.php';
+            Mailer::sendInquiryStatusEmail($inquiry['email'], $inquiry['name'], $inquiry['job_title'], $status);
+
             $this->json([
                 'success' => true,
-                'message' => 'Inquiry status updated successfully!'
+                'message' => 'Inquiry status updated successfully and user notified!'
             ]);
         } catch (Exception $e) {
             $this->json(['success' => false, 'message' => 'Failed to update inquiry status.'], 500);

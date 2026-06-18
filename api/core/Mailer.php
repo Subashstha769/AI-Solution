@@ -36,7 +36,11 @@ class Mailer {
         }
 
         try {
-            self::sendViaSmtp($config, $email, $name, $otp);
+            $subject = 'AI Solution - Your verification code';
+            $body = self::buildOtpHtml($name, $otp);
+            $altBody = "AI Solution MFA code: {$otp}\nValid for 5 minutes.";
+            
+            self::sendHtmlEmail($config, $email, $name, $subject, $body, $altBody);
             return ['sent' => true, 'error' => null];
         } catch (MailerException $e) {
             self::logMailError($config, $email, $e->getMessage());
@@ -47,7 +51,99 @@ class Mailer {
         }
     }
 
-    private static function sendViaSmtp(array $config, string $email, string $name, string $otp): void {
+    /**
+     * Send Inquiry Status update email.
+     * @return array{sent: bool, error: string|null}
+     */
+    public static function sendInquiryStatusEmail(string $email, string $name, string $jobTitle, string $status): array {
+        $config = self::getConfig();
+
+        try {
+            $statusLabel = self::getStatusLabel($status);
+            $subject = "AI Solution - Inquiry Status Update: [{$statusLabel}]";
+            $body = self::buildInquiryStatusHtml($name, $jobTitle, $status);
+            $altBody = "Hello {$name},\n\nThe status of your inquiry '{$jobTitle}' has been updated to {$statusLabel}.\n\nThank you for choosing AI Solution.";
+            
+            self::sendHtmlEmail($config, $email, $name, $subject, $body, $altBody);
+            return ['sent' => true, 'error' => null];
+        } catch (MailerException $e) {
+            self::logMailError($config, $email, $e->getMessage());
+            return ['sent' => false, 'error' => $e->getMessage()];
+        } catch (\Exception $e) {
+            self::logMailError($config, $email, $e->getMessage());
+            return ['sent' => false, 'error' => $e->getMessage()];
+        }
+    }
+
+    private static function getStatusLabel(string $status): string {
+        switch ($status) {
+            case 'pending':
+                return 'Pending';
+            case 'in_progress':
+                return 'In Progress';
+            case 'resolved':
+                return 'Resolved';
+            default:
+                return ucfirst($status);
+        }
+    }
+
+    private static function getStatusColors(string $status): array {
+        switch ($status) {
+            case 'pending':
+                return [
+                    'bg'     => '#fef3c7', // light amber
+                    'text'   => '#d97706', // dark amber
+                    'border' => '#fde68a'
+                ];
+            case 'in_progress':
+                return [
+                    'bg'     => '#dbeafe', // light blue
+                    'text'   => '#2563eb', // dark blue
+                    'border' => '#bfdbfe'
+                ];
+            case 'resolved':
+                return [
+                    'bg'     => '#dcfce7', // light green
+                    'text'   => '#16a34a', // dark green
+                    'border' => '#bbf7d0'
+                ];
+            default:
+                return [
+                    'bg'     => '#f3f4f6', // gray
+                    'text'   => '#4b5563', // dark gray
+                    'border' => '#e5e7eb'
+                ];
+        }
+    }
+
+    private static function buildInquiryStatusHtml(string $name, string $jobTitle, string $status): string {
+        $safeName     = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
+        $safeJobTitle = htmlspecialchars($jobTitle, ENT_QUOTES, 'UTF-8');
+        $statusLabel  = self::getStatusLabel($status);
+        $colors       = self::getStatusColors($status);
+
+        return "
+            <div style='font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px; background-color: #ffffff;'>
+                <div style='text-align: center; margin-bottom: 20px;'>
+                    <h2 style='color: #4f46e5; margin: 0; font-size: 24px; font-weight: bold;'>AI Solution</h2>
+                    <p style='color: #6b7280; font-size: 14px; margin-top: 5px;'>Sunderland Innovation &amp; Automation</p>
+                </div>
+                <hr style='border: 0; border-top: 1px solid #f3f4f6; margin-bottom: 20px;'>
+                <p style='font-size: 16px; color: #374151;'>Hello <strong>{$safeName}</strong>,</p>
+                <p style='font-size: 16px; color: #374151;'>The status of your query/ticket regarding <strong>&ldquo;{$safeJobTitle}&rdquo;</strong> has been updated.</p>
+                
+                <div style='background-color: {$colors['bg']}; border: 1px solid {$colors['border']}; text-align: center; padding: 15px; border-radius: 8px; margin: 25px 0;'>
+                    <span style='font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: #6b7280; display: block; margin-bottom: 5px;'>Current Status</span>
+                    <span style='font-size: 24px; font-weight: bold; color: {$colors['text']};'>{$statusLabel}</span>
+                </div>
+                
+                <p style='font-size: 16px; color: #374151;'>If you are a registered user, you can view the complete history and details of your inquiries by logging into your dashboard.</p>
+                <p style='font-size: 14px; color: #6b7280; margin-top: 30px; border-top: 1px solid #f3f4f6; padding-top: 15px; text-align: center;'>This is an automated notification. Please do not reply directly to this email.</p>
+            </div>";
+    }
+
+    private static function sendHtmlEmail(array $config, string $email, string $name, string $subject, string $body, string $altBody): void {
         $smtp = $config['smtp'];
 
         if (empty($smtp['username']) || empty($smtp['password'])) {
@@ -98,9 +194,9 @@ class Mailer {
         $mail->setFrom($fromEmail, $fromName);
         $mail->addAddress($email, $name);
         $mail->isHTML(true);
-        $mail->Subject = 'AI Solution - Your verification code';
-        $mail->Body    = self::buildOtpHtml($name, $otp);
-        $mail->AltBody = "AI Solution MFA code: {$otp}\nValid for 5 minutes.";
+        $mail->Subject = $subject;
+        $mail->Body    = $body;
+        $mail->AltBody = $altBody;
 
         $mail->send();
     }

@@ -4,7 +4,7 @@ Modern responsive web application for **AI Solution** (Sunderland) — React + T
 
 ## Technical Stack
 
-- **Frontend:** React 19, Vite, Tailwind CSS, React Router 7
+- **Frontend:** React 19, Vite, Tailwind CSS, React Router 7, Three.js (3D WebGL), GSAP & @gsap/react (Animations)
 - **Backend:** PHP (MVC), PHPMailer, PHP Sessions
 - **Database:** MySQL / MariaDB (XAMPP)
 - **Security:** bcrypt, MFA (email OTP), Google reCAPTCHA v3
@@ -103,7 +103,9 @@ Form submissions (such as contact inquiries and authentication actions) are secu
 
 ## Features
 
-- **Public Marketing Pages:** Interactive views including Home, About, Services, Portfolio, Articles, and Events.
+- **3D Interactive Model:** Custom robotic assistant head built with Three.js WebGL rendering metallic/glass physical materials, dynamic point lights, rotating halos, pulsing nodes, and an interactive background particle field.
+- **Dynamic Scroll Animations:** Implemented GSAP and ScrollTrigger for high-fidelity timeline animations, staggers, and reveal-on-scroll effects across all public landing pages.
+- **Public Marketing Pages:** Modern layouts including Home, About, Services, Portfolio, Articles, and Events.
 - **AI Virtual Assistant Chatbot:** Floating interactive chat helper (dynamically hidden on all admin views to keep the admin interface clean).
 - **Contact Inquiries:** Submit prototyping and consulting inquiries with reCAPTCHA verification.
 - **My Inquiries Dashboard:** Logged-in clients can view, track, and manage all requests submitted under their email address.
